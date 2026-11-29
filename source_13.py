@@ -12,6 +12,10 @@ SHOW_URL = 'https://spb.ticketland.ru/api/show/'
 OUT_FILE = 'afisha_13.json'
 
 
+class IncorrectLinkFormatException(Exception):
+    """Raised when incorrect link format"""
+
+
 class Source13Client:
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         if self.session:
@@ -43,7 +47,7 @@ class Source13Client:
 
     async def parse_event(self, event_link: Tag):
         if not isinstance(event_link, Tag):
-            raise Exception  # TODO: исправить на IncorrectLinkFormat
+            raise IncorrectLinkFormatException('Некорректный формат ссылки на событие')
         url = str(event_link['href'])
         async with self.session.get(url, timeout=20) as response:
             response.raise_for_status()
@@ -111,7 +115,6 @@ class Source13Client:
             for event in events_data:
                 events.append(await self.parse_event(event))
                 await asyncio.sleep(SLEEP_TIME)
-
         return events
 
 

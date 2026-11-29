@@ -59,8 +59,6 @@ coverage.xml
 *.log
 local_settings.py
 db.sqlite3
-db_.sqlite3
-db_my.sqlite3
 db.sqlite3-journal
 
 # Flask stuff:
@@ -106,8 +104,6 @@ celerybeat.pid
 # Environments
 .env
 .venv
-.venv/
-.env/
 env/
 venv/
 ENV/
@@ -132,18 +128,23 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-# .idea
+# Папки, создаваемые средой разработки
 .idea
-.vscode
+.DS_Store
+.AppleDouble
+.LSOverride
 
-# Playwright
-/blob-report/
-/playwright-report/
-/playwright/.auth/
-/playwright/.cache/
-/test-results/
-node_modules/
+*.sublime-project
+*.sublime-workspace
 
-# other
-.logs/
-.ruff_cache/
+.vscode/
+*.code-workspace
+
+# Local History for Visual Studio Code
+.history/
+
+.mypy_cache
+
+# папки со статикой и медиа
+media/
+sent_emails/

@@ -13,9 +13,7 @@ OUT_FILE = 'afisha_13.json'
 
 
 class Source13Client:
-    async def __aexit__(self, exc_type,
-                        exc_val,
-                        exc_tb):
+    async def __aexit__(self, exc_type, exc_val, exc_tb):
         if self.session:
             await self.session.close()
 
@@ -30,7 +28,8 @@ class Source13Client:
         parsed = urlparse(cleaned)
         path = parsed.path
         async with self.session.get(
-                SHOW_URL, params={'url': path}, timeout=20) as response:
+            SHOW_URL, params={'url': path}, timeout=20
+        ) as response:
             response.raise_for_status()
             show = await response.json()
             return {
@@ -57,8 +56,9 @@ class Source13Client:
                 description = description['content'].rsplit('Купить билет ')
                 description = description[-1].strip()
             else:
-                description = soupified.find("div",
-                                             class_="elementor-widget-text-editor")
+                description = soupified.find(
+                    'div', class_='elementor-widget-text-editor'
+                )
                 if description:
                     description = description.get_text()
                 else:
@@ -69,7 +69,7 @@ class Source13Client:
             head, place = title['content'].split('—', 1)
             name, time = head.rsplit(' (', 1)
             name, time, place = name.strip(), time.strip(), place.strip()
-            ticketland_data = None # билеты могут быть и из других сервисов, потом вынесу тикетлэнд отдельно
+            ticketland_data = None
 
             for a in soupified.find_all("a", href=True):
                 href = a["href"]
@@ -83,7 +83,7 @@ class Source13Client:
                 'building': place,
                 'description': description,
                 'url': url,
-                'tickets_data': ticketland_data
+                'tickets_data': ticketland_data,
             }
             return result_dict
 
@@ -95,9 +95,15 @@ class Source13Client:
             events_data = []
             events = []
 
-            for possible_element in soupified.find_all('div', attrs={'data-widget_type': 'events-grid.default'}):
+            for possible_element in soupified.find_all(
+                'div', attrs={'data-widget_type': 'events-grid.default'}
+            ):
                 after_header_block = possible_element.find_previous(['h1', 'h2', 'h5'])
-                el = after_header_block.get_text(strip=True) if after_header_block else ''
+                el = (
+                    after_header_block.get_text(strip=True)
+                    if after_header_block
+                    else ''
+                )
                 if el not in ['Архив концертов', 'Ближайшие концерты']:
                     urls = possible_element.select('div.work-details h4 a[href]')
                     events_data.extend(urls)
@@ -114,8 +120,7 @@ async def main():
         events = await client.get_events()
 
     with open(OUT_FILE, 'w') as f:
-        json.dump(events, f,
-                  indent=4, ensure_ascii=False)
+        json.dump(events, f, indent=4, ensure_ascii=False)
 
 
 asyncio.run(main())

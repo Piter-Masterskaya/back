@@ -1,3 +1,0 @@
-[tool.black]
-skip-string-normalization = true
-line-length = 88

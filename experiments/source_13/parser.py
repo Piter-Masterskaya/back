@@ -10,8 +10,8 @@ BASE_URL = (
     'https://xn----gtbe0ahc1bsp6b.xn--p1ai/%D1%81%D0%BE%D0%B1%D1%8B%D1'
     '%82%D0%B8%D1%8F/%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D1%8B/'
 )
-SLEEP_TIME = 1
 SHOW_URL = 'https://spb.ticketland.ru/api/show/'
+SLEEP_TIME = 1
 OUT_FILE = 'afisha_13.json'
 
 

@@ -1,7 +1,3 @@
-frontend/node_modules
-infra/frontend/build
-backend/.env
-
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -62,7 +58,6 @@ coverage.xml
 # Django stuff:
 *.log
 local_settings.py
-.git
 db.sqlite3
 db.sqlite3-journal
 
@@ -107,10 +102,8 @@ celerybeat.pid
 *.sage.py
 
 # Environments
-backend/.env
+.env
 .venv
-.venv/
-backend/.env/
 env/
 venv/
 ENV/
@@ -135,9 +128,23 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-# .idea
+# Папки, создаваемые средой разработки
 .idea
-.vscode
+.DS_Store
+.AppleDouble
+.LSOverride
 
-staticfiles/
+*.sublime-project
+*.sublime-workspace
+
+.vscode/
+*.code-workspace
+
+# Local History for Visual Studio Code
+.history/
+
+.mypy_cache
+
+# папки со статикой и медиа
 media/
+sent_emails/

@@ -113,32 +113,26 @@ def find_posters(soup):
 
 
 def download_poster(url):
-    """Скачивает картинку и возвращает её SHA-256 и содержимое."""
+    """Скачивает картинку в память и возвращает её SHA-256.
+
+    Картинка на диск не сохраняется: git остаётся чистым,
+    для детекции изменений достаточно хэша.
+    """
     r = httpx.get(url, headers=HEADERS, timeout=20, follow_redirects=True)
     r.raise_for_status()
-    digest = hashlib.sha256(r.content).hexdigest()
-    return digest, r.content
+    return hashlib.sha256(r.content).hexdigest()
 
 
 def collect_posters(soup):
-    """Скачивает постеры, сохраняет их и возвращает список записей."""
-    POSTERS_DIR.mkdir(parents=True, exist_ok=True)
-
+    """Скачивает постеры и возвращает список записей."""
     posters = []
     for image_url in find_posters(soup):
         try:
-            digest, content = download_poster(image_url)
+            digest = download_poster(image_url)
         except httpx.RequestError as e:
             # Один неудачный постер не должен ломать весь сбор.
             print(f'[WARNING] Постер не скачался: {e}', file=sys.stderr)
             continue
-
-        # Хэш в имени файла: при замене картинки появится новый файл,
-        # старый останется на диске как история изменений.
-        ext = image_url.rsplit('.', 1)[-1].lower()[:4]
-        path = POSTERS_DIR / f'{digest[:12]}.{ext}'
-        if not path.exists():
-            path.write_bytes(content)
 
         posters.append(Poster(
             image_url=image_url,
@@ -153,11 +147,12 @@ def collect_posters(soup):
 
 
 def save_posters(posters):
-    """Сохраняет постеры в JSON. Пустой результат считаем ошибкой."""
-    if len(posters) == 0:
+    """Сохраняет слепок в JSON. Пустой результат считаем ошибкой."""
+    if not posters:
         raise SystemExit('Постеры не найдены: возможно, изменилась вёрстка.')
 
     output_path = OUTPUT_DIR / 'example_output.json'
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(
             [asdict(p) for p in posters],

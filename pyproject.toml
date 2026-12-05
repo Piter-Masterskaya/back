@@ -1,0 +1,39 @@
+[project]
+name = "telegram-bot"
+version = "0.1.0"
+description = "Telegram-bot парсера сайтов"
+requires-python = ">=3.12"
+
+# Ruff — линтер + форматтер
+
+[tool.ruff]
+target-version = "py312"
+line-length = 119
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "DJ",   # flake8-django
+    "UP",   # pyupgrade
+    "S",    # flake8-bandit (security)
+    "N",    # pep8-naming
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "S101",   # assert — нужны в тестах
+    "S311",   # использование random в криптографии
+    "RUF001", # unicode-символы в строках (русский текст)
+    "RUF002", # unicode-символы в докстрингах
+    "RUF003", # unicode-символы в комментариях
+]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"

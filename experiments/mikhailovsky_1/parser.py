@@ -1,13 +1,16 @@
+import asyncio
 import json
 import re
 from pathlib import Path
 from urllib.parse import urljoin
 
 import httpx
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup
+from bs4.element import Tag
 
 BASE_URL = 'https://mikhailovsky.ru'
 AFISHA_URL = f'{BASE_URL}/afisha/performances/2026/12/'
+MAX_CONCURRENT_REQUESTS = 5
 
 
 def get_listing_date_info(url: str) -> tuple[int | None, int | None]:
@@ -26,24 +29,21 @@ def parse_card(
     year: int | None = None,
     month_number: int | None = None,
 ) -> dict:
+
     like_button = card.select_one('button.card__like')
     event_id = like_button.get('data-id') if like_button else None
     title_link = card.select_one('.card__title-wrap h2 a')
     title = title_link.get_text(' ', strip=True) if title_link else None
-
     source_url = None
     if title_link:
         href = title_link.get('href')
-
         if href:
             source_url = urljoin(BASE_URL, str(href))
 
     day_element = card.select_one('.card__day')
     day = day_element.get_text(strip=True) if day_element else None
-
     time_spans = card.select('.card__time span')
     month = time_spans[0].get_text(' ', strip=True) if time_spans else None
-
     time_text = (
         time_spans[1].get_text(' ', strip=True)
         if len(time_spans) > 1
@@ -59,11 +59,9 @@ def parse_card(
     show_time = time_match.group(1) if time_match else None
     weekday = time_match.group(2) if time_match else None
     ticket_link = card.select_one('a.button.fill')
-
     ticket_url = None
     if ticket_link:
         href = ticket_link.get('href')
-
         if href:
             ticket_url = urljoin(BASE_URL, str(href))
 
@@ -82,7 +80,7 @@ def parse_card(
             re.sub(
                 r'\s+',
                 ' ',
-                item.get_text(' ', strip=True)
+                item.get_text(' ', strip=True),
             ).strip()
             for item in cast_lists[1].select('.card__item')
             if item.get_text(' ', strip=True)
@@ -92,13 +90,14 @@ def parse_card(
         re.sub(
             r'\s+',
             ' ',
-            item.get_text(' ', strip=True)
+            item.get_text(' ', strip=True),
         ).strip()
         for item in description_items
         if item.get_text(' ', strip=True)
     ]
 
     full_date = None
+
     if year and month_number and day:
         full_date = f'{year:04d}-{month_number:02d}-{int(day):02d}'
 
@@ -181,16 +180,12 @@ def parse_ticket_data(html: str) -> dict:
     }
 
 
-def get_ticket_data(url: str) -> dict:
+async def get_ticket_data(
+    client: httpx.AsyncClient,
+    url: str,
+) -> dict:
     try:
-        response = httpx.get(
-            url,
-            timeout=30,
-            follow_redirects=True,
-            headers={
-                'User-Agent': 'Mozilla/5.0',
-            },
-        )
+        response = await client.get(url)
         response.raise_for_status()
 
     except httpx.HTTPError as error:
@@ -203,37 +198,25 @@ def get_ticket_data(url: str) -> dict:
             'error': str(error),
         }
 
-    ticket_data = parse_ticket_data(response.text)
-    return ticket_data
+    return parse_ticket_data(response.text)
 
 
 def parse_detail(html: str) -> dict:
     soup = BeautifulSoup(html, 'lxml')
     venue_element = soup.select_one('.footer__item--wide a.footer__text--link')
-
-    venue = (
-        re.sub(
-            r'\s+',
-            ' ',
-            venue_element.get_text(' ', strip=True),
-        )
-        if venue_element
-        else None
-    )
+    venue = None
+    if venue_element:
+        venue = re.sub(r'\s+', ' ', venue_element.get_text(' ', strip=True))
 
     return {'venue': venue}
 
 
-def get_detail_data(url: str) -> dict:
+async def get_detail_data(
+    client: httpx.AsyncClient,
+    url: str,
+) -> dict:
     try:
-        response = httpx.get(
-            url,
-            follow_redirects=True,
-            timeout=30,
-            headers={
-                'User-Agent': 'Mozilla/5.0',
-            },
-        )
+        response = await client.get(url)
         response.raise_for_status()
 
     except httpx.HTTPError as error:
@@ -243,11 +226,27 @@ def get_detail_data(url: str) -> dict:
     return parse_detail(response.text)
 
 
-def parse_listing(
+async def load_event_details(
+    client: httpx.AsyncClient,
+    event: dict,
+    semaphore: asyncio.Semaphore,
+) -> dict:
+    if event['source_url']:
+        async with semaphore:
+            detail_data = await get_detail_data(
+                client,
+                event['source_url'],
+            )
+        event.update(detail_data)
+
+    return event
+
+
+async def parse_listing(
     html: str,
+    client: httpx.AsyncClient,
     listing_url: str = AFISHA_URL,
 ) -> list[dict]:
-
     soup = BeautifulSoup(html, 'lxml')
     year, month_number = get_listing_date_info(listing_url)
     cards = soup.select('div.card.js-card')
@@ -257,10 +256,6 @@ def parse_listing(
 
     for card in cards:
         event = parse_card(card, year, month_number)
-        if event['source_url']:
-            detail_data = get_detail_data(event['source_url'])
-            event.update(detail_data)
-
         event_id = event['id']
 
         if event_id and event_id in seen_ids:
@@ -270,36 +265,58 @@ def parse_listing(
             seen_ids.add(event_id)
 
         events.append(event)
-    return events
+    semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)
+    tasks = [
+        load_event_details(client, event, semaphore)
+        for event in events
+    ]
+
+    return await asyncio.gather(*tasks)
 
 
-def main() -> None:
-    html_path = (
-        Path(__file__).parent
-        / 'data'
-        / 'fixtures'
-        / 'afisha.html'
-    )
+async def main() -> None:
+    headers = {'User-Agent': 'Mozilla/5.0'}
 
-    html = html_path.read_text(encoding='utf-8')
-    events = parse_listing(html)
+    async with httpx.AsyncClient(
+        timeout=30,
+        follow_redirects=True,
+        headers=headers,
+    ) as client:
 
-    print(f'Найдено событий: {len(events)}')
-
-    for event in events[:3]:
-        print(event)
-    if events and events[0]['ticket_url']:
-        first_event = events[0]
-
-        print('\nПроверка загрузки билетов:')
-        print(first_event['title'])
-
-        ticket_data = get_ticket_data(
-            first_event['ticket_url']
+        listing_path = (
+            Path(__file__).parent
+            / 'data'
+            / 'fixtures'
+            / 'afisha.html'
         )
 
-        print(ticket_data)
+        if listing_path.exists():
+            html = listing_path.read_text(encoding='utf-8')
+        else:
+            response = await client.get(AFISHA_URL)
+            response.raise_for_status()
+            html = response.text
+
+        events = await parse_listing(html, client)
+
+        print(f'Найдено событий: {len(events)}')
+
+        for event in events[:3]:
+            print(event)
+
+        if events and events[0]['ticket_url']:
+            first_event = events[0]
+
+            print('\nПроверка загрузки билетов:')
+            print(first_event['title'])
+
+            ticket_data = await get_ticket_data(
+                client,
+                first_event['ticket_url'],
+            )
+
+            print(ticket_data)
 
 
 if __name__ == '__main__':
-    main()
+    asyncio.run(main())

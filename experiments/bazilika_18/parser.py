@@ -31,7 +31,6 @@ SOURCE = 'bazilika_catherine_18'
 VENUE = 'Базилика Св. Екатерины Александрийской'
 
 OUTPUT_DIR = Path('data')
-POSTERS_DIR = OUTPUT_DIR / 'posters'
 
 # Постеры афиши высокие (910px), баннеры партнёров - 200px.
 MIN_POSTER_HEIGHT = 400
@@ -54,8 +53,6 @@ class Poster:
     image_hash: str          # SHA-256 содержимого - id постера для сравнения
     venue: str
     url: str                 # страница-источник постера
-    ticket_url: str | None
-    tickets: str             # у постера статус билетов неизвестен
     source: str = SOURCE
     collected_at: str = COLLECTED_AT
 
@@ -112,12 +109,8 @@ def find_posters(soup):
     return list(dict.fromkeys(urls))
 
 
-def download_poster(url):
-    """Скачивает картинку в память и возвращает её SHA-256.
-
-    Картинка на диск не сохраняется: git остаётся чистым,
-    для детекции изменений достаточно хэша.
-    """
+def poster_hash(url):
+    """Скачивает картинку в память и возвращает её SHA-256."""
     r = httpx.get(url, headers=HEADERS, timeout=20, follow_redirects=True)
     r.raise_for_status()
     return hashlib.sha256(r.content).hexdigest()
@@ -128,19 +121,18 @@ def collect_posters(soup):
     posters = []
     for image_url in find_posters(soup):
         try:
-            digest = download_poster(image_url)
+            digest = poster_hash(image_url)
         except httpx.RequestError as e:
-            # Один неудачный постер не должен ломать весь сбор.
-            print(f'[WARNING] Постер не скачался: {e}', file=sys.stderr)
-            continue
+            print(
+                f'[WARNING] Не удалось получить постер: {e}',
+                file=sys.stderr,
+            )
 
         posters.append(Poster(
             image_url=image_url,
             image_hash=f'sha256:{digest}',
             venue=VENUE,
             url=URL,
-            ticket_url=None,
-            tickets='unknown',
         ))
 
     return posters

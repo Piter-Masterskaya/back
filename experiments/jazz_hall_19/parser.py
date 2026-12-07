@@ -40,7 +40,6 @@ class Event:
     venue: str | None
     description: str | None
     url: str
-    ticket_url: str | None
     tickets: str
     source: str = SOURCE
     collected_at: str = COLLECTED_AT
@@ -126,7 +125,6 @@ def parse_card(card, year, month):
         venue=venue,
         description=description,
         url=urljoin(SITE, title_link['href']),
-        ticket_url=None,
         tickets=tickets,
     )
 
@@ -161,7 +159,7 @@ def save_events(events):
     if len(events) == 0:
         raise SystemExit('Событий не найдено: возможно, изменилась вёрстка.')
 
-    OUTPUT_DIR.mkdir(exist_ok=True)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     output_path = OUTPUT_DIR / 'example_output.json'
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(

@@ -26,7 +26,6 @@ python parser.py
 | `venue` | зал, например «Большой зал» или «Колизей-Арена» |
 | `description` | описание из карточки (может быть `null`) |
 | `url` | страница события (`/afisha/<id>/`) |
-| `ticket_url` | всегда `null` — прямой ссылки на покупку в HTML нет |
 | `tickets` | `link_available` или `none` |
 | `source` | id источника, константа `jazz_hall_19` |
 | `collected_at` | ISO 8601, когда страница была скачана |

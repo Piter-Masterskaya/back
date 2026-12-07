@@ -40,10 +40,6 @@ class Event:
     venue: str | None
     description: str | None
     url: str
-<<<<<<< HEAD
-=======
-    ticket_url: str | None
->>>>>>> 2dab42fe551f94d59c2394d3b78f1de26d827ca8
     tickets: str
     source: str = SOURCE
     collected_at: str = COLLECTED_AT
@@ -129,10 +125,6 @@ def parse_card(card, year, month):
         venue=venue,
         description=description,
         url=urljoin(SITE, title_link['href']),
-<<<<<<< HEAD
-=======
-        ticket_url=None,
->>>>>>> 2dab42fe551f94d59c2394d3b78f1de26d827ca8
         tickets=tickets,
     )
 
@@ -167,11 +159,7 @@ def save_events(events):
     if len(events) == 0:
         raise SystemExit('Событий не найдено: возможно, изменилась вёрстка.')
 
-<<<<<<< HEAD
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-=======
-    OUTPUT_DIR.mkdir(exist_ok=True)
->>>>>>> 2dab42fe551f94d59c2394d3b78f1de26d827ca8
     output_path = OUTPUT_DIR / 'example_output.json'
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(

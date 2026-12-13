@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Цикл концертов, посвященных 50-летию Камерного хора «Россика»",
+    "starts_at": "2026-12-16 19:00:00",
+    "venue": "Музей-памятник «Исаакиевский собор»",
+    "description": "Русская полифония: пересечения и параллели — Концерт третий Русский Бах. Василий Титов и его время",
+    "url": "https://cathedral.ru/ru/concerts/cikl-koncertov-posvyashhennih-50letiyu-kamernogo-hora-rossika",
+    "ticket_url": "https://tickets.cathedral.ru/event/FF669280FD0BEA34CD6D658E310AFFF0304151EC",
+    "tickets": "available",
+    "source": "cathedral_26",
+    "collected_at": "2026-12-13T18:30:18+03:00"
+  },
+  {
+    "title": "XXVI Международный зимний фестиваль «Площадь Искусств»",
+    "starts_at": "2026-12-23 19:00:00",
+    "venue": "Музей-памятник «Спас на Крови»",
+    "description": "Музыка не для хора",
+    "url": "https://cathedral.ru/ru/concerts/xxvi-mezhdunarodniy-zimniy-festival-ploshhad-iskusstv",
+    "ticket_url": "https://tickets.cathedral.ru/event/B01E132C1C009F6B68E6C29598B6936CCFDB5EF9",
+    "tickets": "available",
+    "source": "cathedral_26",
+    "collected_at": "2026-12-13T18:30:18+03:00"
+  },
+  {
+    "title": "Рождественский концерт",
+    "starts_at": "2027-01-04 20:00:00",
+    "venue": "Музей-памятник «Исаакиевский собор»",
+    "description": null,
+    "url": "https://cathedral.ru/ru/concerts/rozhdestvenskiy-koncert",
+    "ticket_url": "https://tickets.cathedral.ru/event/8E0C80801BEDD34FD44207B8D2CA08BD8C4D4525",
+    "tickets": "available",
+    "source": "cathedral_26",
+    "collected_at": "2026-12-13T18:30:18+03:00"
+  },
+  {
+    "title": "Рождественский концерт",
+    "starts_at": "2027-01-05 20:00:00",
+    "venue": "Музей-памятник «Спас на Крови»",
+    "description": null,
+    "url": "https://cathedral.ru/ru/concerts/rozhdestvenskiy-koncert-1",
+    "ticket_url": "https://tickets.cathedral.ru/event/C3C37A56C08F20667E39881E67DAF46888C64AB5",
+    "tickets": "available",
+    "source": "cathedral_26",
+    "collected_at": "2026-12-13T18:30:18+03:00"
+  },
+  {
+    "title": "Рождественский концерт",
+    "starts_at": "2027-01-08 20:00:00",
+    "venue": "Музей-памятник «Спас на Крови»",
+    "description": null,
+    "url": "https://cathedral.ru/ru/concerts/rozhdestvenskiy-koncert-2",
+    "ticket_url": "https://tickets.cathedral.ru/event/DC3E237F9166541252D3CEF97D9E12178B0EBA83",
+    "tickets": "available",
+    "source": "cathedral_26",
+    "collected_at": "2026-12-13T18:30:18+03:00"
+  },
+  {
+    "title": "Рождественский концерт",
+    "starts_at": "2027-01-09 20:00:00",
+    "venue": "Музей-памятник «Исаакиевский собор»",
+    "description": null,
+    "url": "https://cathedral.ru/ru/concerts/rozhdestvenskiy-koncert-3",
+    "ticket_url": "https://tickets.cathedral.ru/event/B728A36F9FB7192B6AFAC9E4DF3C55A638FDB2B3",
+    "tickets": "available",
+    "source": "cathedral_26",
+    "collected_at": "2026-12-13T18:30:18+03:00"
+  }
+]

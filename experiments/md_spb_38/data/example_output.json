@@ -1,0 +1,35 @@
+[
+  {
+    "title": "С 12 ноября 2026 музей закрыт на ремонт",
+    "starts_at": "2026-11-12",
+    "venue": "Музей Ф. М. Достоевского (Кузнечный пер., 5/2)",
+    "description": null,
+    "url": "https://www.md.spb.ru/kalendar_sobytij/Remont_1822/",
+    "ticket_url": null,
+    "tickets": "none",
+    "source": "md_spb_38",
+    "collected_at": "2026-12-13T23:17:16+05:00"
+  },
+  {
+    "title": "Оцените работу Музея Достоевского",
+    "starts_at": "2026-12-31",
+    "venue": "Музей Ф. М. Достоевского (Кузнечный пер., 5/2)",
+    "description": null,
+    "url": "https://www.md.spb.ru/kalendar_sobytij/Ocenite_kachestvo_raboty_muzeya_1317/",
+    "ticket_url": null,
+    "tickets": "none",
+    "source": "md_spb_38",
+    "collected_at": "2026-12-13T23:17:16+05:00"
+  },
+  {
+    "title": "Как подтвердить льготы в музее: цифровой ID и QR-код участника СВО",
+    "starts_at": "2026-12-31",
+    "venue": "Музей Ф. М. Достоевского (Кузнечный пер., 5/2)",
+    "description": null,
+    "url": "https://www.md.spb.ru/kalendar_sobytij/Kak_podtverdit_lgoty_v_muzee_cifrovoj_ID_i_QRkod_uchastnika_SVO_1626/",
+    "ticket_url": null,
+    "tickets": "none",
+    "source": "md_spb_38",
+    "collected_at": "2026-12-13T23:17:16+05:00"
+  }
+]

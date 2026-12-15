@@ -38,10 +38,11 @@ HEADERS = {
 
 @dataclass(frozen=True)
 class BranchConfig:
+    """Конфигурация филиала Театрального музея."""
+
     source_id: str
     filter_id: int
     default_venue: str
-
 
 BRANCHES: tuple[BranchConfig, ...] = (
     BranchConfig(
@@ -72,6 +73,8 @@ KNOWN_VENUES = (
 
 
 class EventItem(BaseModel):
+    """Структурированная модель мероприятия."""
+
     external_id: str
     source_id: str
     filter_id: int
@@ -85,17 +88,20 @@ class EventItem(BaseModel):
 
 
 def make_external_id(source_id: str, url: str, date_time: str) -> str:
+    """Формирует стабильный SHA-256 идентификатор события."""
     raw = f"{source_id}|{url.strip()}|{date_time.strip()}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def load_seen_ids() -> set[str]:
+    """Загружает ранее сохранённые идентификаторы мероприятий из JSON."""
     if SEEN_FILE.exists():
         return set(json.loads(SEEN_FILE.read_text(encoding="utf-8")))
     return set()
 
 
 def save_seen_ids(seen_ids: set[str]) -> None:
+    """Сохраняет обновлённый список идентификаторов мероприятий в JSON."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     SEEN_FILE.write_text(
         json.dumps(sorted(seen_ids), ensure_ascii=False, indent=2),
@@ -115,12 +121,14 @@ def fetch_page(
     url: str,
     params: dict[str, str | int],
 ) -> str:
+    """Загружает HTML-страницу по указанному URL с GET-параметрами."""
     response = client.get(url, params=params, timeout=15.0)
     response.raise_for_status()
     return response.text
 
 
 def parse_event_cards(html: str, branch: BranchConfig) -> tuple[list[EventItem], int]:
+    """Парсит карточки мероприятий со страницы афиши и возвращает список и макс. страницу."""
     soup = BeautifulSoup(html, "lxml")
     items: list[EventItem] = []
 
@@ -148,18 +156,20 @@ def parse_event_cards(html: str, branch: BranchConfig) -> tuple[list[EventItem],
 
         visited_urls.add(full_url)
 
-        date_match = next(
-            (line for line in text_lines if re.search(r"\d{2}\.\d{2}\.\d{4}", line)),
-            "Дата не указана",
-        )
+        date_match = "Дата не указана"
+        for line in text_lines:
+            if re.search(r"\d{2}\.\d{2}\.\d{4}", line):
+                date_match = line
+                break
 
-        tags = [
-            f"#{tag.strip()}"
-            for line in text_lines
-            if "#" in line
-            for tag in line.split("#")[1:]
-            if tag.strip()
-        ]
+        tags: list[str] = []
+        for line in text_lines:
+            if "#" not in line:
+                continue
+            for raw_tag in line.split("#")[1:]:
+                cleaned_tag = raw_tag.strip()
+                if cleaned_tag:
+                    tags.append(f"#{cleaned_tag}")
 
         title_el = card.find(["h2", "h3", "h4"])
         title_source = title_el if isinstance(title_el, Tag) else link
@@ -167,15 +177,13 @@ def parse_event_cards(html: str, branch: BranchConfig) -> tuple[list[EventItem],
         if not title or title.lower() == "подробнее":
             title = text_lines[0]
 
-        venue = next(
-            (
-                line
-                for line in text_lines
-                if any(v.lower() in line.lower() for v in KNOWN_VENUES)
-                and len(line) < 70
-            ),
-            branch.default_venue,
-        )
+        venue = branch.default_venue
+        for line in text_lines:
+            if len(line) >= 70:
+                continue
+            if any(known.lower() in line.lower() for known in KNOWN_VENUES):
+                venue = line
+                break
 
         desc_candidates = [
             line
@@ -227,23 +235,23 @@ def enrich_event_details(client: httpx.Client, item: EventItem) -> EventItem:
         soup = BeautifulSoup(html, "lxml")
         page_text = " ".join(soup.get_text(" ").split())
 
-        ticket_link = next(
-            (
-                a
-                for a in soup.find_all("a", href=True)
-                if re.search(r"купить\s+билет", a.get_text(" ", strip=True), re.I)
-            ),
-            None,
-        )
+        ticket_href: str | None = None
+        for anchor in soup.find_all("a", href=True):
+            if not isinstance(anchor, Tag):
+                continue
+            if re.search(r"купить\s+билет", anchor.get_text(" ", strip=True), re.I):
+                raw_href = anchor.get("href")
+                if isinstance(raw_href, str):
+                    ticket_href = raw_href
+                    break
+
         price_match = re.search(r"(\d{2,5}\s*(?:₽|руб\.?))", page_text, re.I)
 
         details: list[str] = []
         if price_match:
             details.append(f"Стоимость: {price_match.group(1)}")
-        if ticket_link is not None:
-            ticket_href = ticket_link.get("href")
-            if isinstance(ticket_href, str):
-                details.append(f"Билеты: {urljoin(BASE_URL, ticket_href)}")
+        if ticket_href is not None:
+            details.append(f"Билеты: {urljoin(BASE_URL, ticket_href)}")
         if "билетов нет" in page_text.lower() or "продажа закрыта" in page_text.lower():
             details.append("Билетов нет")
 
@@ -262,6 +270,7 @@ def collect_branch_events(
     max_pages_limit: int = 2,
     fetch_details: bool = True,
 ) -> list[EventItem]:
+    """Собирает новые мероприятия для одного филиала с учётом пагинации и дедупликации."""
     collected: list[EventItem] = []
     page = 1
 
@@ -323,6 +332,7 @@ def collect_branch_events(
 
 
 def run(days_ahead: int = 90, max_pages_limit: int = 2, fetch_details: bool = True) -> None:
+    """Запускает сбор мероприятий по всем настроенным филиалам и сохраняет результат."""
     date_range = build_dynamic_date_range(days_ahead=days_ahead)
     seen_ids = load_seen_ids()
     all_new_events: list[EventItem] = []

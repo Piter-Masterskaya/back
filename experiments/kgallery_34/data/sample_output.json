@@ -1,0 +1,57 @@
+﻿[
+  {
+    "title": "Серов и Коровин",
+    "starts_at": "2026-10-02 00:00:00",
+    "venue": "Санкт-Петербург, наб. Фонтанки, 24",
+    "description": null,
+    "url": "https://kgallery.ru/serov-korovin",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "kgallery_34",
+    "collected_at": "2026-12-15T21:12:50+03:00"
+  },
+  {
+    "title": "Не только андеграунд",
+    "starts_at": "2026-11-26 00:00:00",
+    "venue": "Санкт-Петербург, наб. Фонтанки, 24",
+    "description": "Герои ленинградской культуры",
+    "url": "https://kgallery.ru/len_underground",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "kgallery_34",
+    "collected_at": "2026-12-15T21:12:50+03:00"
+  },
+  {
+    "title": "Studio 54 and others. Нью-Йорк конца 1970-х",
+    "starts_at": "2026-07-19 00:00:00",
+    "venue": "Санкт-Петербург, наб. Фонтанки, 24",
+    "description": "Allan Tannenbaum",
+    "url": "https://kgallery.ru/studio54",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "kgallery_34",
+    "collected_at": "2026-12-15T21:12:50+03:00"
+  },
+  {
+    "title": "Окно, в котором ...",
+    "starts_at": "2026-06-17 00:00:00",
+    "venue": "Санкт-Петербург, наб. Фонтанки, 24",
+    "description": "Собрание Власовых - Шишмарёвой",
+    "url": "https://kgallery.ru/vlasov",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "kgallery_34",
+    "collected_at": "2026-12-15T21:12:50+03:00"
+  },
+  {
+    "title": "Долгая счастливая жизнь",
+    "starts_at": "2026-03-25 00:00:00",
+    "venue": "Санкт-Петербург, наб. Фонтанки, 24",
+    "description": "Шестидесятым посвящается",
+    "url": "https://kgallery.ru/60s",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "kgallery_34",
+    "collected_at": "2026-12-15T21:12:50+03:00"
+  }
+]

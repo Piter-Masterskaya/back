@@ -1,0 +1,258 @@
+[
+  {
+    "external_id": "9d1e1a2e3dff1672",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Шедевры музыкальной коллекции",
+    "date_time": "16.12.2026 - 30.12.2026",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Тематическая экскурсия познакомит с самыми оригинальными и привлекательными музыкальными инструментами из собрания Музея",
+    "url": "https://theatremuseum.ru/event/masterpiece",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "eac2b7664e3d3277",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Шереметевский дворец в истории Санкт-Петербурга",
+    "date_time": "16.12.2026 - 30.12.2026",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Обзорная экскурсия пройдет по парадным залам дворца, познакомит с историческими интерьерами, разнообразием декоративного убранства и судьбами владельцев.",
+    "url": "https://theatremuseum.ru/event/palace_history",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "e281364027168ad6",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Экскурсия «Фонтанный дом – родовое гнездо графов Шереметевых»",
+    "date_time": "16.12.2026 - 30.12.2026",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Экскурсия погружает в историю дома графов Шереметевых, в историю семьи, в историю традиций – музыкальных, театральных, литературных и прочих, связанных с дворцом на Фонтанке и с его хозяевами.",
+    "url": "https://theatremuseum.ru/event/fontannyy_dom",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии"
+    ]
+  },
+  {
+    "external_id": "84c8e59e698d3150",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Музыкальные традиции рода Шереметевых",
+    "date_time": "17.12.2026 17:00 - 18:00",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Тематическая экскурсия",
+    "url": "https://theatremuseum.ru/event/Sheremetev-music-traditions",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "6a16b4dd119c4480",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Экскурсия по выставке \"Долгая счастливая жизнь художника Дмитриева\"",
+    "date_time": "18.12.2026 17:30 - 18:30",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": null,
+    "url": "https://theatremuseum.ru/event/dmitriev",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии"
+    ]
+  },
+  {
+    "external_id": "578eade0502824bb",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Новогодний мёд для Пуха",
+    "date_time": "19.12.2026 - 06.01.2027",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Детская ёлка",
+    "url": "https://theatremuseum.ru/event/19120601ShDDE",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Спектакли",
+      "#Новый год",
+      "#Детям"
+    ]
+  },
+  {
+    "external_id": "edceb6362123800c",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Звучащий мир музыкальных инструментов",
+    "date_time": "19.12.2026 - 24.12.2026",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Обзорная экскурсия по обновленной музыкальной экспозиции музея «Музыкальные инструменты народов мира»",
+    "url": "https://theatremuseum.ru/event/mir-instrumentov",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "f50db856c5fa84cf",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "С миру по нотке",
+    "date_time": "20.12.2026 16:00 - 17:00",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Детская интерактивная экскурсия",
+    "url": "https://theatremuseum.ru/event/po-notke",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Детям"
+    ]
+  },
+  {
+    "external_id": "4ad37871d29e0feb",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Старинные музыкальные инструменты: метаморфозы от барокко до симфонического оркестра",
+    "date_time": "20.12.2026 17:00 - 18:00",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Экскурсия знакомит с мультимедийной экспозицией «Симфонический оркестр», где в эффектной гигантской витрине собраны 120 инструментов симфонических оркестров разных эпох – от Моцарта до Малера.",
+    "url": "https://theatremuseum.ru/event/kabinet_glazunova",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "7ed117de5be80cba",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Приношение Вайсу",
+    "date_time": "20.12.2026 17:00 - 18:00",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Концерт ансамбля старинной музыки «Контрапунктус» к 340-летию со дня рождения Сильвиуса Леопольда Вайса",
+    "url": "https://theatremuseum.ru/event/20122026-concertShD",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Концерты"
+    ]
+  },
+  {
+    "external_id": "331e5a73e0e046f9",
+    "source_id": "SRC-029",
+    "filter_id": 4,
+    "title": "Обзорная экскурсия по Музею-квартире Н. А. Римского-Корсакова",
+    "date_time": "16.12.2026 - 27.12.2026",
+    "venue": "Музей-квартира Н. А. Римского-Корсакова",
+    "description": "О жизни и творчестве композитора",
+    "url": "https://theatremuseum.ru/event/mainexcursion-RK",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "164595f6ab2b982b",
+    "source_id": "SRC-029",
+    "filter_id": 4,
+    "title": "Цвет и звук",
+    "date_time": "23.12.2026 16:00 - 17:30",
+    "venue": "Музей-квартира Н. А. Римского-Корсакова",
+    "description": "Интерактивная экскурсия в музее-квартире Н. А. Римского-Корсакова",
+    "url": "https://theatremuseum.ru/event/214343678uihj5trfg34wer",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Детям",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "8839222fde044d61",
+    "source_id": "SRC-030",
+    "filter_id": 5,
+    "title": "Звёзды петербургского балета XX века: от Анны Павловой до Рудольфа Нуреева",
+    "date_time": "19.12.2026 14:00 - 15:00",
+    "venue": "Музей-квартира актеров Самойловых",
+    "description": "Экскурсия по балетной экспозиции",
+    "url": "https://theatremuseum.ru/event/Samoilov-balletexcursion",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "131b161eba8b3c8f",
+    "source_id": "SRC-030",
+    "filter_id": 5,
+    "title": "Музыкальные среды в доме Самойлова",
+    "date_time": "23.12.2026 18:30 - 20:00",
+    "venue": "Музей-квартира актеров Самойловых",
+    "description": "Концерт и экскурсия по музею",
+    "url": "https://theatremuseum.ru/event/Samoilov-music-wednesday",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Концерты",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "8146789353f408c6",
+    "source_id": "SRC-030",
+    "filter_id": 5,
+    "title": "Программа «Вы поедете на бал?»",
+    "date_time": "27.12.2026 15:00 - 16:00",
+    "venue": "Музей-квартира актеров Самойловых",
+    "description": "Экскурсия и танцевальный мастер-класс",
+    "url": "https://theatremuseum.ru/event/poedete-na-bal",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Мастер-классы",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "30ae19868576c486",
+    "source_id": "SRC-030",
+    "filter_id": 5,
+    "title": "Перформативная экскурсия «Визит театралки»",
+    "date_time": "27.12.2026 17:00 - 18:00",
+    "venue": "Музей-квартира актеров Самойловых",
+    "description": "Перформативная экскурсия по основной экспозиции музея",
+    "url": "https://theatremuseum.ru/event/visit-teatralki",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "c95c656833f21a1a",
+    "source_id": "SRC-030",
+    "filter_id": 5,
+    "title": "Новогодний концерт",
+    "date_time": "31.12.2026 17:00 - 19:00",
+    "venue": "Музей-квартира актеров Самойловых",
+    "description": "Музей актеров Самойловых приглашает провести предновогодний вечер в атмосфере петербургского салона XIX века",
+    "url": "https://theatremuseum.ru/event/SM-nyconcert2026",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Концерты",
+      "#Новый год"
+    ]
+  }
+]

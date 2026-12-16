@@ -1,7 +1,9 @@
 """
-Эксперимент: парсер афиши Музея истории Санкт-Петербурга (источник SRC-037).
+Эксперимент: парсер событий Музея истории Санкт-Петербурга (источник 37).
 
-Скачивает страницу событий, находит мероприятия и сохраняет их в JSON.
+Страница списка (https://spbmuseum.ru/events/events/) даёт ссылки и даты,
+всё остальное (время, место, описание, условия билетов) берём с карточки
+каждого события.
 
 Запуск:
     python parser.py
@@ -11,11 +13,12 @@
 import argparse
 import json
 import re
-import sys
+import time
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin
+from zoneinfo import ZoneInfo
 
 import httpx
 from bs4 import BeautifulSoup
@@ -25,18 +28,18 @@ SITE = 'https://spbmuseum.ru'
 SOURCE = 'spbmuseum_37'
 OUTPUT_DIR = Path('data')
 
-# Ссылки на разделы, которые не являются событием.
-EXCLUDED_HREFS = ('/events/events/', '/events/archive/')
+# Время событий на сайте московское.
+TZ = ZoneInfo('Europe/Moscow')
 
-# На сайте месяц написан словом: "19 декабря".
+# Настоящая карточка события: /events/events/<номер>/. Всё остальное
+# (языковая версия, фильтры, архив) под шаблон не подпадает.
+EVENT_RE = re.compile(r'/events/events/\d+/?$')
+
 MONTHS = {
     'января': 1, 'февраля': 2, 'марта': 3, 'апреля': 4,
     'мая': 5, 'июня': 6, 'июля': 7, 'августа': 8,
     'сентября': 9, 'октября': 10, 'ноября': 11, 'декабря': 12,
 }
-
-# Момент, когда страница была скачана. Один на весь запуск.
-COLLECTED_AT = datetime.now().astimezone().isoformat(timespec='seconds')
 
 HEADERS = {
     'User-Agent': (
@@ -45,19 +48,22 @@ HEADERS = {
     )
 }
 
+# Момент, когда страницы были скачаны. Один на весь запуск.
+COLLECTED_AT = datetime.now().astimezone().isoformat(timespec='seconds')
+
 
 @dataclass
 class Event:
     """Одно мероприятие. Общий формат для всех источников."""
     title: str
-    starts_at: str  # 'YYYY-MM-DD' или период 'YYYY-MM-DD — YYYY-MM-DD'
+    # ISO 8601 UTC с временем либо 'YYYY-MM-DD', если время не указано
+    starts_at: str
     venue: str | None
     description: str | None
     url: str
-    ticket_url: str | None
     tickets: str  # link_available | unknown | none
-    source: str = SOURCE  # id источника, часть ключа события
-    collected_at: str = COLLECTED_AT  # когда скачана страница (ISO 8601)
+    source: str = SOURCE
+    collected_at: str = COLLECTED_AT
 
 
 def clean(text):
@@ -80,125 +86,103 @@ def get_soup(url):
         r.raise_for_status()
         return BeautifulSoup(r.text, 'lxml')
     except httpx.RequestError as e:
-        raise SystemExit(f'Не удалось загрузить страницу: {e}')
+        raise SystemExit(f'Не удалось загрузить страницу {url}: {e}')
 
 
-def parse_dates(card_text):
-    """Ищет даты мероприятия в тексте карточки.
-
-    Форматы: '19 декабря' или период '18 декабря 2026 — 19 декабря 2026'.
-    Года в дате может не быть - берём текущий.
-    """
-    now = datetime.now()
-    dates = []
-    for day, month_name, year in re.findall(
-        r'(\d{1,2})\s+([а-яё]+)(?:\s+(\d{4}))?', card_text.lower()
-    ):
-        month = MONTHS.get(month_name)
-        if month is None:
-            continue
-        dates.append((int(day), month, int(year) if year else now.year))
-    if not dates:
+def parse_date(text):
+    """'18 декабря 2026' -> '2026-12-18'. Без года берём текущий."""
+    m = re.search(r'(\d{1,2})\s+([а-яё]+)(?:\s+(\d{4}))?', text.lower())
+    if m is None or m.group(2) not in MONTHS:
         return None
-    start = dates[0]
-    result = f'{start[2]:04d}-{start[1]:02d}-{start[0]:02d}'
-    # Период: вторая дата отличается от первой.
-    if len(dates) > 1 and dates[1] != start:
-        end = dates[1]
-        result += f' — {end[2]:04d}-{end[1]:02d}-{end[0]:02d}'
-    return result
+    year = m.group(3) or str(datetime.now().year)
+    return f'{year}-{MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}'
 
 
-def get_card(link):
-    """Находит карточку события вокруг ссылки: идём вверх по родителям,
-    пока не встретим дату."""
-    card = link
-    for _ in range(4):
-        if card.parent is None:
-            break
-        card = card.parent
-        if re.search(r'\d{1,2}\s+[а-яё]+', card.get_text(' ', strip=True).lower()):
-            break
-    return card
+def parse_card(url, fallback_date):
+    """Разбирает одну карточку события. None - если карточку пропускаем."""
+    soup = get_soup(url)
+    head = soup.select_one('.museum-detail-text__head')
+    if head is None:
+        return None
+    description = clean(head.get_text(' '))
 
-
-def get_venue(card_text):
-    """У музея 10 филиалов, название филиала обычно в карточке.
-    Обрезаем совпадение по концу ключевого слова, чтобы не захватить
-    лишний текст после него."""
-    match = re.search(
-        r'[А-ЯЁ][а-яё]+(?:\s+[а-яё]+){0,3}\s+'
-        r'(?:дом-музей|музей|крепость|квартира|дворец|павильон)',
-        card_text,
-    )
-    return match.group(0).strip() if match else None
-
-
-def get_event_data(link):
-    """Разбирает одно мероприятие по ссылке на карточку. None - если пропуск."""
-    full_url = urljoin(SITE, link.get('href', ''))
-    card = get_card(link)
-    card_text = clean(card.get_text(' '))
-
-    # Заголовок: сначала из ссылки, затем из заголовков карточки.
-    title = clean(link.get_text(' '))
-    if len(title) < 3:
-        title = ''
-        for heading in card.find_all(re.compile(r'^h[1-4]$')):
-            text = clean(heading.get_text(' '))
-            if len(text) > 3:
-                title = text
-                break
-
-    starts_at = parse_dates(card_text)
-    if title == '' or starts_at is None:
+    # Дата начала: сначала span.event_date с годом ('с 18 декабря 2026'),
+    # если его нет - дата со страницы списка.
+    date_tag = soup.select_one('.event_date')
+    starts_at = None
+    if date_tag:
+        starts_at = parse_date(clean(date_tag.get_text(' ')))
+    if starts_at is None:
+        starts_at = fallback_date
+    if starts_at is None:
         return None
 
-    # Билеты: есть ли ссылка на покупку внутри карточки.
-    ticket_url = None
-    for a in card.find_all('a', href=True):
-        if 'билет' in clean(a.get_text(' ')).lower() or 'ticket' in a.get('href', ''):
-            ticket_url = urljoin(SITE, a.get('href', ''))
+    # Время из строк 'Время проведения: 18 и 19 декабря в 15:00'
+    # или 'Начало в 14.00'. Ленивый поиск доходит до первого времени.
+    m = re.search(r'(?:Время проведения|Начало).*?(\d{1,2})[:.](\d{2})', description)
+    if m is not None:
+        hour, minute = int(m.group(1)), int(m.group(2))
+        # '2026-12-18' -> datetime в московской зоне -> ISO UTC, как в 19.
+        day = datetime.fromisoformat(starts_at)
+        starts_at = day.replace(
+            hour=hour, minute=minute, tzinfo=TZ,
+        ).astimezone(ZoneInfo('UTC')).isoformat()
+    # Если времени нет - остаётся 'YYYY-MM-DD' без выдуманной полуночи.
+
+    venue_tag = soup.select_one('.props.icon-location a')
+
+    # Билеты: онлайн-продажи на карточках нет, билеты - по телефону.
+    # Есть цена - unknown (запись по телефону), нет цены - бесплатное (none).
+    tickets = 'unknown' if re.search(r'стоимость|цена|руб', description, re.I) else 'none'
+    # Если позже появится кнопка покупки - пометим link_available.
+    for a in soup.select('.news-detail a[href]'):
+        if re.search(r'ticket|tickets|bilety|ticketscloud', a['href'], re.I):
+            tickets = 'link_available'
             break
-    tickets = 'link_available' if ticket_url else 'unknown'
 
     return Event(
-        title=title,
+        title=clean(soup.select_one('h1').get_text(' ')),
         starts_at=starts_at,
-        venue=get_venue(card_text),
-        # Подробное описание живёт на странице-карточке события.
-        description=None,
-        url=full_url,
-        ticket_url=ticket_url,
+        venue=clean(venue_tag.get_text(' ')) if venue_tag else None,
+        description=description,
+        url=url,
         tickets=tickets,
     )
 
 
 def parse_spbmuseum(soup):
-    """Собирает события: ориентируемся на ссылки на страницы событий,
-    а не на CSS-классы карточек (мы их заранее не знаем)."""
+    """Собирает события: со списка берём ссылки и даты,
+    затем дозаполняем каждую карточку."""
     events = []
-    seen_keys = set()
-    for link in soup.find_all('a', href=True):
-        href = link.get('href', '')
-        # Настоящая карточка события: /events/events/<число>/.
-        # Всё остальное (фильтры, языковая версия ENG, архив) отсекаем.
-        if re.fullmatch(r'/events/events/\d+/?', href.rstrip('?')) is None:
+    seen = set()
+    for a in soup.find_all('a', href=True):
+        if not EVENT_RE.search(a['href']):
             continue
+        url = urljoin(SITE, a['href'])
+        if url in seen:
+            continue
+        seen.add(url)
+
+        # Дата лежит рядом со ссылкой - поднимаемся к родителю,
+        # в тексте которого она есть.
+        block = a
+        date = None
+        for _ in range(5):
+            if block.parent is None:
+                break
+            block = block.parent
+            date = parse_date(clean(block.get_text(' ')))
+            if date is not None:
+                break
+
         try:
-            event = get_event_data(link)
-        except (ValueError, AttributeError) as e:
+            event = parse_card(url, date)
+        except httpx.RequestError:
             # Сломанная карточка не должна ронять весь сбор.
-            print(f'[WARNING] Пропущена карточка: {e}', file=sys.stderr)
             continue
-        if event is None:
-            continue
-        # Ссылка на событие может повторяться в вёрстке - дубли убираем.
-        key = f'{event.url}|{event.starts_at}'
-        if key in seen_keys:
-            continue
-        seen_keys.add(key)
-        events.append(event)
+        time.sleep(0.3)  # пауза - вежливость к сайту источника
+        if event is not None:
+            events.append(event)
     return events
 
 
@@ -220,10 +204,8 @@ def save_events(events):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(
-        description='Парсер афиши Музея истории Санкт-Петербурга'
-    )
-    ap.add_argument('--url', type=str, default=URL, help='URL афиши')
+    ap = argparse.ArgumentParser(description='Парсер событий Музея истории СПб')
+    ap.add_argument('--url', type=str, default=URL, help='URL списка событий')
     args = ap.parse_args()
 
     save_events(parse_spbmuseum(get_soup(args.url)))

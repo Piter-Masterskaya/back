@@ -44,21 +44,6 @@
     ]
   },
   {
-    "external_id": "84c8e59e698d3150",
-    "source_id": "SRC-028",
-    "filter_id": 2,
-    "title": "Музыкальные традиции рода Шереметевых",
-    "date_time": "17.12.2026 17:00 - 18:00",
-    "venue": "Шереметевский дворец — Музей музыки",
-    "description": "Тематическая экскурсия",
-    "url": "https://theatremuseum.ru/event/Sheremetev-music-traditions",
-    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
-    "tags": [
-      "#Экскурсии",
-      "#Пушкинская карта"
-    ]
-  },
-  {
     "external_id": "6a16b4dd119c4480",
     "source_id": "SRC-028",
     "filter_id": 2,
@@ -84,8 +69,8 @@
     "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
     "tags": [
       "#Спектакли",
-      "#Новый год",
-      "#Детям"
+      "#Детям",
+      "#Новый год"
     ]
   },
   {
@@ -148,6 +133,20 @@
     ]
   },
   {
+    "external_id": "c22759a587fcafcb",
+    "source_id": "SRC-028",
+    "filter_id": 2,
+    "title": "Гусельная родословная",
+    "date_time": "23.12.2026 19:00 - 20:00",
+    "venue": "Шереметевский дворец — Музей музыки",
+    "description": "Тематическая экскурсия от хранителя музея Варвары Летягиной",
+    "url": "https://theatremuseum.ru/event/excursionShD-guselnaya",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Экскурсии"
+    ]
+  },
+  {
     "external_id": "331e5a73e0e046f9",
     "source_id": "SRC-029",
     "filter_id": 4,
@@ -174,8 +173,22 @@
     "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
     "tags": [
       "#Экскурсии",
-      "#Детям",
-      "#Пушкинская карта"
+      "#Пушкинская карта",
+      "#Детям"
+    ]
+  },
+  {
+    "external_id": "49bd204e6824c7ff",
+    "source_id": "SRC-029",
+    "filter_id": 4,
+    "title": "Без балов и карточных столов",
+    "date_time": "03.01.2027 14:00 - 15:00",
+    "venue": "Музей-квартира Н. А. Римского-Корсакова",
+    "description": "Лекция-променад",
+    "url": "https://theatremuseum.ru/event/030127RKL",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Лекции"
     ]
   },
   {
@@ -205,8 +218,8 @@
     "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
     "tags": [
       "#Экскурсии",
-      "#Концерты",
-      "#Пушкинская карта"
+      "#Пушкинская карта",
+      "#Концерты"
     ]
   },
   {
@@ -221,8 +234,8 @@
     "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
     "tags": [
       "#Экскурсии",
-      "#Мастер-классы",
-      "#Пушкинская карта"
+      "#Пушкинская карта",
+      "#Мастер-классы"
     ]
   },
   {
@@ -251,8 +264,52 @@
     "url": "https://theatremuseum.ru/event/SM-nyconcert2026",
     "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
     "tags": [
-      "#Концерты",
-      "#Новый год"
+      "#Новый год",
+      "#Концерты"
+    ]
+  },
+  {
+    "external_id": "1a32fc900cf4a851",
+    "source_id": "SRC-032",
+    "filter_id": 6,
+    "title": "Спектакль «Выход в свет»",
+    "date_time": "21.12.2026 19:00 - 20:30",
+    "venue": "Театр в Театральном музее",
+    "description": "Спектакль Дмитрия Мулькова",
+    "url": "https://theatremuseum.ru/event/25-05-2026-TTM",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Спектакли",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "e51f36c772a7079c",
+    "source_id": "SRC-032",
+    "filter_id": 6,
+    "title": "Спектакль «Красный фонарь»",
+    "date_time": "24.12.2026 19:00 - 20:00",
+    "venue": "Театр в Театральном музее",
+    "description": "Эпистолярное действие о дирекции Императорских театров",
+    "url": "https://theatremuseum.ru/event/TTM-krasny-fonar",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Спектакли",
+      "#Пушкинская карта"
+    ]
+  },
+  {
+    "external_id": "158977e3274202fc",
+    "source_id": "SRC-032",
+    "filter_id": 6,
+    "title": "Феномен успеха",
+    "date_time": "27.12.2026 17:00 - 18:00",
+    "venue": "Театр в Театральном музее",
+    "description": "Музыкально-пластический спектакль",
+    "url": "https://theatremuseum.ru/event/TTM-successphenomenon",
+    "tickets_info": "Билеты: http://tickets.theatremuseum.ru/",
+    "tags": [
+      "#Спектакли"
     ]
   }
 ]

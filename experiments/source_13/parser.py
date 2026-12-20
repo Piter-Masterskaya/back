@@ -4,7 +4,7 @@ import logging
 import re
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlparse, urljoin
+from urllib.parse import urljoin, urlparse
 
 import aiohttp
 from bs4 import BeautifulSoup, Tag
@@ -108,12 +108,10 @@ class Source13Client:
             name, date, place = name.strip(), date.strip(), place.strip()
             date_dt = datetime.fromisoformat(date.rstrip(')').strip())
             if date_dt < datetime.now():
-                error_msg = f'Не удалось распарсить событие: {
-                f'not valid date {date_dt}'
-                }'
+                error_msg = (f'Не удалось распарсить событие: '
+                             f'{f'not valid date {date_dt}'}')
                 raise IncorrectEventDate(error_msg)
 
-            
             ticketland_data = None
 
             for a in soupified.find_all("a", href=True):
@@ -121,8 +119,8 @@ class Source13Client:
                 if "ticketland.ru" in href:
                     ticketland_data = await self.fetch_ticketland_dates(href)
                     break
-            closest_date_str = date_dt.isoformat().replace("T", " ")
 
+            closest_date_str = date_dt.isoformat().replace("T", " ")
             result_dict = {
                 'name': name,
                 'date': closest_date_str,

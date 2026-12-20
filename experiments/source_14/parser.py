@@ -16,6 +16,7 @@ PLACE_ID = 2714535
 SLEEP_TIME = 0.3
 OUT_FILE = Path(__file__).parent / 'data' / 'example_output.json'
 
+
 class IncorrectNumberOfPerformances(Exception):
     """Raised when there are no performance data for Event"""
 
@@ -89,7 +90,6 @@ class Source14Client:
                     'maxPrice': max_price,
                 }
                 performances.append(data)
-
 
             return {
                 'description': self.html_tags_cleaned_description(

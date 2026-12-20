@@ -53,14 +53,13 @@ class Source13Client:
             show = await response.json()
             min_price = p if (p := show.get('minPrice')) else 0
             max_price = p if (p := show.get('maxPrice')) else None
-
             closest_date_data = show.get('closestDate')
             if not closest_date_data or not isinstance(closest_date_data, str):
                 raise IncorrectEventDate('incorrect date format')
             try:
                 closest_date = datetime.fromisoformat(closest_date_data.replace(' ', 'T'))
             except ValueError:
-                raise IncorrectEventDate('default date')
+                raise IncorrectEventDate(f'default date {closest_date}')
 
             if closest_date < datetime.now():
                 raise IncorrectEventDate(f'not valid date {closest_date}')

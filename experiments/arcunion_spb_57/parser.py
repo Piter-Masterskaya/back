@@ -118,16 +118,21 @@ def parse_afisha() -> list[Event]:
             continue
 
         pub_m = re.search(r'(\d{2})/(\d{2})/(\d{4})', raw_text)
-        # Убираем в начале строки "# ", "#Конкурсы " и дату "25/11/2026 "
-        clean_title = re.sub(r'^(?:#[А-Яа-яЁёA-Za-z0-9_-]*\s*)+', '', raw_text).strip()
-        clean_title = re.sub(r'^\d{2}/\d{2}/\d{4}\s*', '', clean_title).strip()
-        if not clean_title:
+        # Очищаем текст от ведущих хэштегов (#Конкурсы) и даты публикации (25/11/2026)
+        clean_text = re.sub(r'^(?:#[А-Яа-яЁёA-Za-z0-9_-]*\s*)+', '', raw_text).strip()
+        clean_text = re.sub(r'^\d{2}/\d{2}/\d{4}\s*', '', clean_text).strip()
+        # Отсекаем блок "Смотрите также", если он попал в текст
+        clean_text = re.split(r'смотрите также', clean_text, flags=re.I)[0].strip()
+
+        if not clean_text:
             continue
 
-        card = link.find_parent(['article', 'div', 'li']) or link.parent
-        full_card_text = card.get_text(' ', strip=True) if card else raw_text
+        heading = link.find(['h1', 'h2', 'h3', 'h4'])
+        title = heading.get_text(' ', strip=True) if heading else clean_text
+        title = re.sub(r'^(?:#[А-Яа-яЁёA-Za-z0-9_-]*\s*)+', '', title).strip()
+        title = re.sub(r'^\d{2}/\d{2}/\d{4}\s*', '', title).strip()
 
-        lower_text = full_card_text.lower()
+        lower_text = clean_text.lower()
         ev_date_m = re.search(r'(\d{1,2})\s+([а-яё]+)', lower_text)
         time_m = re.search(r'в\s+(\d{2}:\d{2})', lower_text)
         time_str = time_m.group(1) if time_m else '00:00'
@@ -138,22 +143,23 @@ def parse_afisha() -> list[Event]:
             year = int(pub_m.group(3)) if pub_m else 2026
             starts_at = f'{year:04d}-{month:02d}-{day:02d} {time_str}:00'
         elif pub_m:
-            starts_at = f'{int(pub_m.group(3)):04d}-{int(pub_m.group(2)):02d}-{int(pub_m.group(1)):02d} 00:00:00'
+            starts_at = f'{int(pub_m.group(3)):04d}-{int(pub_m.group(2)):02d}-' f'{int(pub_m.group(1)):02d} 00:00:00'
         else:
             continue
 
-        # Берем описание из карточки без повтора заголовка
-        description = full_card_text.replace(raw_text, '').strip() or None
+        # Если кроме заголовка в карточке на главной нет отдельного анонса — ставим None
+        rest = clean_text.replace(title, '', 1).strip(' :-—')
+        description = rest if rest else None
 
         full_url = urljoin(AFISHA_URL, link['href'])
-        dedup_key = f'{clean_title}|{starts_at}|{VENUE}'
+        dedup_key = f'{title}|{starts_at}|{VENUE}'
         if dedup_key in seen_keys:
             continue
         seen_keys.add(dedup_key)
 
         events.append(
             Event(
-                title=clean_title,
+                title=title,
                 starts_at=starts_at,
                 venue=VENUE,
                 description=description,

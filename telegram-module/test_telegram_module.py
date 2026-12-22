@@ -14,13 +14,18 @@ from telegram_module.bot.bot import close_bot
 
 TEST_EVENT = {
     "source": "mariinsky",
-    "event_id": "test_boris_godunov_009",
+    "event_id": "test_boris_godunov_013",
 
     "title": "Борис Годунов",
     "date": "2026-12-20",
     "time": "19:00",
     "venue": "Мариинский-2",
     "event_type": "Опера",
+    "description": [
+        "Опера Модеста Мусоргского.",
+        "История царя Бориса Годунова.",
+        "Постановка Мариинского театра.",
+    ],
     "cast": [
         "Борис Годунов — Ильдар Абдразаков",
         "Шуйский — Евгений Акимов",
@@ -68,7 +73,34 @@ async def main():
         result = await process_events([changed_cast_event])
         print(result)
 
-        print("\n--- ТЕСТ 5: Отправка уведомлений ---")
+        print("\n--- ТЕСТ 5: Добавление предложения в описание ---")
+        changed_description_event = deepcopy(TEST_EVENT)
+        changed_description_event["description"] = [
+            "Опера Модеста Мусоргского.",
+            "История царя Бориса Годунова.",
+            "Постановка Мариинского театра.",
+            "Спектакль сопровождается живым оркестром.",
+        ]
+        result = await process_events([changed_description_event])
+        print(result)
+
+        print("\n--- ТЕСТ 6: Удаление предложения из описания ---")
+        deleted_description_event = deepcopy(changed_description_event)
+        deleted_description_event["description"].remove(
+            "История царя Бориса Годунова."
+        )
+        result = await process_events([deleted_description_event])
+        print(result)
+
+        print("\n--- ТЕСТ 7: Изменение предложения в описании ---")
+        updated_description_event = deepcopy(deleted_description_event)
+        updated_description_event["description"][0] = (
+            "Опера написана Модестом Мусоргским."
+        )
+        result = await process_events([updated_description_event])
+        print(result)
+
+        print("\n--- ТЕСТ 8: Отправка уведомлений ---")
         result = await dispatch_notifications()
         print(result)
 

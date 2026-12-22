@@ -1,7 +1,9 @@
 import hashlib
 import json
+import re
 
 from datetime import date, time, datetime
+from difflib import SequenceMatcher
 
 
 TRACKED_FIELDS = (
@@ -14,15 +16,81 @@ TRACKED_FIELDS = (
     'conductor',
     'source_url',
     'ticket_url',
+    'description',
 )
 
 
+def normalize_description(description):
+    if description is None:
+        return ''
+
+    if isinstance(description, list):
+        description = ' '.join(
+            str(item) for item in description
+            if item is not None
+        )
+
+    if isinstance(description, dict):
+        description = json.dumps(
+            description,
+            ensure_ascii=False,
+            sort_keys=True,
+        )
+
+    return ' '.join(str(description).split())
+
+
+def split_sentences(description):
+    text = normalize_description(description)
+
+    if not text:
+        return []
+
+    return [
+        sentence.strip()
+        for sentence in re.split(r'(?<=[.!?])\s+', text)
+        if sentence.strip()
+    ]
+
+
+def compare_descriptions(old_description, new_description):
+    old_sentences = split_sentences(old_description)
+    new_sentences = split_sentences(new_description)
+    matcher = SequenceMatcher(
+        a=old_sentences,
+        b=new_sentences,
+        autojunk=False,
+    )
+
+    added = []
+    removed = []
+
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag in ('delete', 'replace'):
+            removed.extend(old_sentences[i1:i2])
+
+        if tag in ('insert', 'replace'):
+            added.extend(new_sentences[j1:j2])
+
+    return {'added': added, 'removed': removed}
+
+
 def normalize_value(value):
-    if isinstance(value, (date, time, datetime)):
+    if isinstance(value, datetime):
         return value.isoformat()
 
+    if isinstance(value, date):
+        return value.isoformat()
+
+    if isinstance(value, time):
+        return value.strftime('%H:%M')
+
     if isinstance(value, str):
-        return ' '.join(value.split())
+        value = ' '.join(value.split())
+        if re.fullmatch(r'\d{2}:\d{2}(:\d{2})?', value):
+            return value[:5]
+
+        return value
 
     if isinstance(value, list):
         normalized = [normalize_value(item) for item in value]
@@ -40,6 +108,7 @@ def normalize_value(value):
             key: normalize_value(item)
             for key, item in sorted(value.items())
         }
+
     return value
 
 
@@ -118,6 +187,17 @@ def compare_events(old_event, new_event: dict) -> dict:
                     'new': new_value,
                     'details': cast_changes,
                 }
+        elif field == 'description':
+            description_changes = compare_descriptions(
+                getattr(old_event, field),
+                new_event.get(field),
+            )
+            if (
+                description_changes['added']
+                or description_changes['removed']
+            ):
+                changes[field] = description_changes
+
         elif old_value != new_value:
             changes[field] = {
                 'old': old_value,

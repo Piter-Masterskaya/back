@@ -108,6 +108,9 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.env.*
+!.env.example
+.ruff_cache/
 
 # Spyder project settings
 .spyderproject

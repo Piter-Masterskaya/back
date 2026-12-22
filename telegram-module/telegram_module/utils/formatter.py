@@ -20,12 +20,50 @@ def format_time(value):
     return value.strftime('%H:%M')
 
 
+def format_description(description):
+    if not description:
+        return 'Не указано'
+
+    if isinstance(description, list):
+        return '\n'.join(
+            f'• {safe(item)}'
+            for item in description
+            if item
+        ) or 'Не указано'
+
+    return safe(description)
+
+
+def format_description_changes(changes):
+    added = changes.get('added', [])
+    removed = changes.get('removed', [])
+    if not added and not removed:
+        return ''
+
+    lines = ['<b>📝 Изменения в описании:</b>']
+
+    if added:
+        lines.append('<b>➕ Добавлено:</b>')
+        for sentence in added:
+            lines.append(f'• {safe(sentence)}')
+
+    if removed:
+        lines.append('<b>➖ Удалено:</b>')
+        for sentence in removed:
+            lines.append(f'• {safe(sentence)}')
+
+    return '\n'.join(lines)
+
+
 def format_event(event: dict) -> str:
     cast = event.get('cast') or []
     cast_text = (
         '\n'.join(f'• {safe(actor)}' for actor in cast)
         if cast
         else 'Не указан'
+    )
+    description = format_description(
+        event.get('description')
     )
     event_date = (
         safe(format_date(event['date']))
@@ -45,11 +83,13 @@ def format_event(event: dict) -> str:
         links.append(f'<a href="{safe(event["source_url"])}">Сайт</a>')
 
     return (
+        '🆕 <b>НОВОЕ МЕРОПРИЯТИЕ</b>\n\n'
         f'🎭 <b>{safe(event.get("title"))}</b>\n\n'
         f'🏛 <b>Площадка:</b> {safe(event.get("venue"))}\n'
         f'📅 <b>Дата:</b> {event_date}\n'
         f'🕒 <b>Время:</b> {event_time}\n'
         f'🎼 <b>Тип:</b> {safe(event.get("event_type"))}\n\n'
+        f'<b>Описание:</b>\n{description}\n\n'
         f'<b>Состав:</b>\n{cast_text}\n\n'
         f'<b>Дирижёр:</b> {safe(event.get("conductor"))}\n\n'
         + ' | '.join(links)
@@ -70,6 +110,12 @@ def format_update(event: dict, changes: dict) -> str:
     }
 
     for field, values in changes.items():
+        if field == 'description':
+            description_text = format_description_changes(values)
+            if description_text:
+                lines.append(description_text)
+            continue
+
         if field == 'cast':
             for item in values.get('details', []):
                 role = safe(item['role'])

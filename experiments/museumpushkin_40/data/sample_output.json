@@ -1,0 +1,62 @@
+﻿[
+  {
+    "title": "Новогодняя ёлка в Музее-усадьбе Г.Р. Державина: «Сказка о заколдованной царевне»",
+    "starts_at": "2026-12-26 00:00:00",
+    "ends_at": "2027-01-06 00:00:00",
+    "venue": "Музей-усадьба Г. Р. Державина",
+    "description": "Юных гостей и их родителей ждёт волшебное путешествие в мир русских сказок, любимых героев, удивительных приключений и праздничных чудес!",
+    "url": "https://museumpushkin.ru/posetitelyam/koncertnye_ploshhadki._afisha/novogodnyaya_elka_v_muzee-usadbe_g.r._derzhavina-_skazka_o_zakoldovannoj_carevne.html",
+    "ticket_url": "https://tickets.museumpushkin.ru/?id=11&sid=48",
+    "tickets": "link_available",
+    "source": "museumpushkin_40",
+    "collected_at": "2026-12-21T13:07:47+03:00"
+  },
+  {
+    "title": "Выставка «Вглядываясь в зеркало музея. Мастерство Некрасова»",
+    "starts_at": null,
+    "ends_at": "2027-03-25 00:00:00",
+    "venue": "Мемориальный музей-квартира Н.А. Некрасова",
+    "description": "Уникальная экспозиция объединяет прижизненные издания Николая Некрасова и 80-летнюю историю популяризации его наследия в стенах музея.",
+    "url": "https://museumpushkin.ru/vystavki1/vremennye_vystavki/vystavka_vglyadyvayas_v_zerkalo_muzeya._masterstvo_nekrasova.html",
+    "ticket_url": "https://tickets.museumpushkin.ru/event/E0BAA96A6D9A098170D63B2A4711F8A4304B9B8C/2026-12-12",
+    "tickets": "link_available",
+    "source": "museumpushkin_40",
+    "collected_at": "2026-12-21T13:07:47+03:00"
+  },
+  {
+    "title": "Выставка «Анатомия книги»",
+    "starts_at": null,
+    "ends_at": "2027-03-21 00:00:00",
+    "venue": "Музей-усадьба Г.Р. Державина (Восточный корпус, 2-й этаж)",
+    "description": "Всероссийский музей А. С. Пушкина приглашает на выставку, посвящённую истории книжного искусства и тому, как на протяжении столетий менялся внешний облик книги.",
+    "url": "https://museumpushkin.ru/vystavki1/vremennye_vystavki/vystavka_anatomiya_knigi.html",
+    "ticket_url": "https://tickets.museumpushkin.ru/event/2CC6466E638161A754B20F9BDC13A8DCAA34B409/2026-11-26",
+    "tickets": "link_available",
+    "source": "museumpushkin_40",
+    "collected_at": "2026-12-21T13:07:47+03:00"
+  },
+  {
+    "title": "Волшебство начинается в Мемориальном Музее-Лицее",
+    "starts_at": "2027-01-05 00:00:00",
+    "ends_at": null,
+    "venue": null,
+    "description": "Приглашаем на новогоднюю ёлку «Тайна Лебединого озера» – праздник, где сказка оживает в исторических интерьерах.",
+    "url": "https://museumpushkin.ru/posetitelyam/koncertnye_ploshhadki._afisha/volshebstvo_nachinaetsya_v_memorialnom_muzee-licee.html",
+    "ticket_url": "https://tickets.museumpushkin.ru/?id=11&sid=48",
+    "tickets": "link_available",
+    "source": "museumpushkin_40",
+    "collected_at": "2026-12-21T13:07:47+03:00"
+  },
+  {
+    "title": "Выставка «Бегство форм: неизвестный модернизм из собрания Всероссийского музея А.С. Пушкина»",
+    "starts_at": null,
+    "ends_at": "2027-03-14 00:00:00",
+    "venue": "Музей-усадьба Г.Р. Державина (Восточный корпус, 1-й этаж)",
+    "description": "Экспозиция объединит более 150 произведений живописи, графики и скульптуры русских художников первой трети XX века.",
+    "url": "https://museumpushkin.ru/vystavki1/vremennye_vystavki/vystavka_begstvo_form-neizvestnyj_modernizm_iz_sobraniya_vserossijskogo_muzeya_a.s._pushkina.html",
+    "ticket_url": "https://tickets.museumpushkin.ru/event/E277E1EC2133A9C2C1F7A51F8E4F880122114397/2026-11-06",
+    "tickets": "link_available",
+    "source": "museumpushkin_40",
+    "collected_at": "2026-12-21T13:07:47+03:00"
+  }
+]

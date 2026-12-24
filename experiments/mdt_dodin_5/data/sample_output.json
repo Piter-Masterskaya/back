@@ -1,13 +1,101 @@
 [
   {
-    "title": "ЧАЙКА",
+    "title": "ГДЕ НЕТ ЗИМЫ",
     "starts_at": "2026-11-25 19:00:00",
     "venue": "Основная сцена",
-    "description": "СОЧИНЕНИЕ ДЛЯ СЦЕНЫ ЛЬВА ДОДИНА",
-    "url": "https://mdt-dodin.ru/plays/premier/?event=4356",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/gdenet/?event=4391",
     "ticket_url": null,
     "tickets": "unknown",
     "source": "mdt_dodin_5",
-    "collected_at": "2026-11-26T16:48:19+03:00"
+    "collected_at": "2026-12-24T16:17:44+03:00"
+  },
+  {
+    "title": "ДЯДЯ ВАНЯ",
+    "starts_at": "2026-11-25 19:00:00",
+    "venue": "Основная сцена",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/vanya/?event=4392",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "mdt_dodin_5",
+    "collected_at": "2026-12-24T16:17:44+03:00"
+  },
+  {
+    "title": "СИНИЙ СВЕТ",
+    "starts_at": "2026-11-25 19:00:00",
+    "venue": "Основная сцена",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/blu/?event=4393",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "mdt_dodin_5",
+    "collected_at": "2026-12-24T16:17:44+03:00"
+  },
+  {
+    "title": "ТРИ СЕСТРЫ",
+    "starts_at": "2026-11-25 19:00:00",
+    "venue": "Основная сцена",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/3sisters/?event=4394",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "mdt_dodin_5",
+    "collected_at": "2026-12-24T16:17:44+03:00"
+  },
+  {
+    "title": "ДВАДЦАТЬ ЧЕТЫРЕ ЧАСА ИЗ ЖИЗНИ ЖЕНЩИНЫ",
+    "starts_at": "2026-11-25 19:00:00",
+    "venue": "Основная сцена",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/24hours in/?event=4395",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "mdt_dodin_5",
+    "collected_at": "2026-12-24T16:17:44+03:00"
+  },
+  {
+    "title": "КОВАРСТВО И ЛЮБОВЬ",
+    "starts_at": "2026-11-25 19:00:00",
+    "venue": "Основная сцена",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/kovandlove/?event=4396",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "mdt_dodin_5",
+    "collected_at": "2026-12-24T16:17:44+03:00"
+  },
+  {
+    "title": "БРАТЬЯ КАРАМАЗОВЫ",
+    "starts_at": "2026-11-25 19:00:00",
+    "venue": "Основная сцена",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/Karamazovy/?event=4397",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "mdt_dodin_5",
+    "collected_at": "2026-12-24T16:17:44+03:00"
+  },
+  {
+    "title": "ВАКХАНАЛИЯ. ПАСТЕРНАК.",
+    "starts_at": "2026-11-25 19:00:00",
+    "venue": "Основная сцена",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/pasternak/?event=4398",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "mdt_dodin_5",
+    "collected_at": "2026-12-24T16:17:44+03:00"
+  },
+  {
+    "title": "СЛОВО-ДВИЖЕНИЕ",
+    "starts_at": "2026-11-25 19:00:00",
+    "venue": "Основная сцена",
+    "description": null,
+    "url": "https://mdt-dodin.ru/plays/word-movement/?event=4399",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "mdt_dodin_5",
+    "collected_at": "2026-12-24T16:17:44+03:00"
   }
 ]

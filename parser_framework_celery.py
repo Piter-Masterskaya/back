@@ -1,9 +1,9 @@
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 from celery import Celery
-from celery.contrib.pytest import celery_app
 
 DEFAULT_PARSER_PATH_KEY = 'experiments'
 
@@ -47,11 +47,19 @@ def run_parser_simple():
 
 @celery_app.task(name='parsers.run')
 def run_single_parser(script_path_str: str) -> str:
-    result = subprocess.run(['python', script_path_str],
-                            capture_output=True, text=True,)
+    script_path = Path(script_path_str).resolve()
+
+    if not script_path.exists():
+        return f"Файл не найден: {script_path}"
+
+    result = subprocess.run([sys.executable, str(script_path)],
+                            capture_output=True, text=True,
+                            cwd=script_path.parent)
     if result.returncode != 0:
         return (f'process {script_path_str} завершился с кодом ошибки '
-              f'{result.returncode}')
+              f'{result.returncode}\n'
+                f'STDOUT:\n{result.stdout}\n'
+                f'STDERR:\n{result.stderr}')
     return result.stdout
 
 @celery_app.task(name='parsers.save')
@@ -61,8 +69,22 @@ def save_result(parser_result: str) -> str:
 
 def run_parsers_celery():
     passes = find_passes()
+    results_logs = []
     for script_pass in passes:
-        (run_single_parser.s(script_pass) | save_result.s()).apply_async()
+        r = (run_single_parser.s(script_pass) | save_result.s()).apply_async()
+        results_logs.append((script_pass, r))
+
+    for path, r in results_logs:
+        try:
+            r.get(timeout=100)
+            print(f'OK: {path}')
+        except TimeoutError as e:
+            print(f'Timeout: {path}')
+            print(f'Error: {e}')
+
+        except Exception as e:
+            print(f'Error: {path}')
+            print(f'Error EXC: {e}')
 
 
 

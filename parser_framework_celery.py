@@ -1,9 +1,16 @@
 import os
 import subprocess
+<<<<<<< HEAD
 import sys
 from pathlib import Path
 
 from celery import Celery
+=======
+from pathlib import Path
+
+from celery import Celery
+from celery.contrib.pytest import celery_app
+>>>>>>> 9319080afdcd959253ecb4a25f627961a85998db
 
 DEFAULT_PARSER_PATH_KEY = 'experiments'
 
@@ -47,6 +54,7 @@ def run_parser_simple():
 
 @celery_app.task(name='parsers.run')
 def run_single_parser(script_path_str: str) -> str:
+<<<<<<< HEAD
     script_path = Path(script_path_str).resolve()
 
     if not script_path.exists():
@@ -60,6 +68,13 @@ def run_single_parser(script_path_str: str) -> str:
               f'{result.returncode}\n'
                 f'STDOUT:\n{result.stdout}\n'
                 f'STDERR:\n{result.stderr}')
+=======
+    result = subprocess.run(['python', script_path_str],
+                            capture_output=True, text=True,)
+    if result.returncode != 0:
+        return (f'process {script_path_str} завершился с кодом ошибки '
+              f'{result.returncode}')
+>>>>>>> 9319080afdcd959253ecb4a25f627961a85998db
     return result.stdout
 
 @celery_app.task(name='parsers.save')
@@ -69,6 +84,7 @@ def save_result(parser_result: str) -> str:
 
 def run_parsers_celery():
     passes = find_passes()
+<<<<<<< HEAD
     results_logs = []
     for script_pass in passes:
         r = (run_single_parser.s(script_pass) | save_result.s()).apply_async()
@@ -85,6 +101,10 @@ def run_parsers_celery():
         except Exception as e:
             print(f'Error: {path}')
             print(f'Error EXC: {e}')
+=======
+    for script_pass in passes:
+        (run_single_parser.s(script_pass) | save_result.s()).apply_async()
+>>>>>>> 9319080afdcd959253ecb4a25f627961a85998db
 
 
 

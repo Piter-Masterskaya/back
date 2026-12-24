@@ -48,17 +48,15 @@ def run_parser_simple():
 
 @celery_app.task(name='parsers.run')
 def run_single_parser(script_path_str: str) -> str:
+
     script_path = Path(script_path_str).resolve()
 
     if not script_path.exists():
         return f"Файл не найден: {script_path}"
 
-    result = subprocess.run(
-        [sys.executable, str(script_path)],
-        capture_output=True,
-        text=True,
-        cwd=script_path.parent
-    )
+    result = subprocess.run([sys.executable, str(script_path)],
+                            capture_output=True, text=True,
+                            cwd=script_path.parent)
     if result.returncode != 0:
         return (
             f'process {script_path_str} завершился с кодом ошибки '

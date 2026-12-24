@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Выставочный проект «Сцена действия»",
+    "starts_at": "2026-09-25 00:00:00",
+    "venue": "ЦВЗ Манеж",
+    "description": "Выставка к 150-летию Союза театральных деятелей России, посвящённая театру и его встрече со зрителем.",
+    "url": "https://manege.spb.ru/events/vystavochnyj-proekt-sczena-dejstviya/",
+    "ticket_url": "https://manege.spb.ru/ticket",
+    "tickets": "link_available",
+    "source": "manege_23",
+    "collected_at": "2026-12-12T12:11:18+03:00"
+  },
+  {
+    "title": "Арт-медиации по выставке «Сцена действия»",
+    "starts_at": "2026-09-25 00:00:00",
+    "venue": "ЦВЗ Манеж",
+    "description": "Тематические арт-медиации по выставке: интерактивное знакомство с экспозицией через диалог и обсуждение произведений.",
+    "url": "https://manege.spb.ru/events/art-mediaczii-po-vystavke-sczena-dejstviya/",
+    "ticket_url": "https://manege.spb.ru/ticket",
+    "tickets": "link_available",
+    "source": "manege_23",
+    "collected_at": "2026-12-12T12:11:18+03:00"
+  },
+  {
+    "title": "Театральная программа «Игра в классики»",
+    "starts_at": "2026-11-20 00:00:00",
+    "venue": "ЦВЗ Манеж",
+    "description": "Театральный проект к выставке «Сцена действия»: спектакли и творческие встречи в выставочном зале.",
+    "url": "https://manege.spb.ru/events/teatralnaya-programma-igra-v-klassiki/",
+    "ticket_url": "https://manege.spb.ru/ticket",
+    "tickets": "link_available",
+    "source": "manege_23",
+    "collected_at": "2026-12-12T12:11:18+03:00"
+  }
+]

@@ -1,14 +1,47 @@
 [
   {
+    "title": "МУЗЫКАЛЬНЫЕ КАРТИНЫ",
+    "starts_at": "2026-12-13 19:00:00",
+    "venue": "Дворец Белосельских-Белозерских, Невский пр., 41",
+    "description": "3-й концерт абонемента",
+    "url": "https://spb-orchestra.ru/concerts/muzykalnye-kartiny-br-3-j-koncert-abonementa/",
+    "ticket_url": null,
+    "tickets": "available",
+    "source": "spb_orchestra_21",
+    "collected_at": "2026-12-13T20:19:30+03:00"
+  },
+  {
+    "title": "ЩЕЛКУНЧИК",
+    "starts_at": "2026-12-20 19:00:00",
+    "venue": "Дворец Белосельских-Белозерских, Невский пр., 41",
+    "description": "С музыкой П. Чайковского",
+    "url": "https://spb-orchestra.ru/concerts/shhelkunchik-br-s-muzykoj-p-chajkovskogo/",
+    "ticket_url": null,
+    "tickets": "sold_out",
+    "source": "spb_orchestra_21",
+    "collected_at": "2026-12-13T20:19:30+03:00"
+  },
+  {
+    "title": "ЧАС МУЗЫКИ.",
+    "starts_at": "2026-12-20 19:00:00",
+    "venue": "Дворец Белосельских-Белозерских, Невский пр., 41",
+    "description": "БЕТХОВЕН, ПЬЯЦЦОЛЛА",
+    "url": "https://spb-orchestra.ru/concerts/mocart-bethoven-gendel/",
+    "ticket_url": null,
+    "tickets": "available",
+    "source": "spb_orchestra_21",
+    "collected_at": "2026-12-13T20:19:30+03:00"
+  },
+  {
     "title": "НОВОГОДНИЙ ДЖАЗ-САЛЮТ",
     "starts_at": "2026-12-27 19:00:00",
     "venue": "Дворец Белосельских-Белозерских, Невский пр., 41",
     "description": null,
     "url": "https://spb-orchestra.ru/concerts/novogodnij-dzhaz-saljut/",
     "ticket_url": null,
-    "tickets": "sold_out",
+    "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   },
   {
     "title": "ЩЕЛКУНЧИК",
@@ -19,7 +52,7 @@
     "ticket_url": null,
     "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   },
   {
     "title": "ЧАС МУЗЫКИ.",
@@ -30,7 +63,7 @@
     "ticket_url": null,
     "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   },
   {
     "title": "ШЕДЕВРЫ КЛАССИКИ",
@@ -41,18 +74,7 @@
     "ticket_url": null,
     "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
-  },
-  {
-    "title": "МОЛОДЫЕ ИСПОЛНИТЕЛИ РОССИИ",
-    "starts_at": "2027-01-20 19:00:00",
-    "venue": "Дворец Белосельских-Белозерских, Невский пр., 41",
-    "description": null,
-    "url": "https://spb-orchestra.ru/concerts/molodye-ispolniteli-rossii-44/",
-    "ticket_url": null,
-    "tickets": "available",
-    "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   },
   {
     "title": "ЗИМНИЙ КОНЦЕРТ",
@@ -63,7 +85,7 @@
     "ticket_url": null,
     "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   },
   {
     "title": "ВРЕМЕНА ГОДА",
@@ -74,7 +96,7 @@
     "ticket_url": null,
     "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   },
   {
     "title": "ЗОЛОТАЯ КОЛЛЕКЦИЯ",
@@ -85,7 +107,7 @@
     "ticket_url": null,
     "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   },
   {
     "title": "ЛЕБЕДИНОЕ ОЗЕРО",
@@ -96,7 +118,7 @@
     "ticket_url": null,
     "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   },
   {
     "title": "ЧАС МУЗЫКИ.",
@@ -107,28 +129,6 @@
     "ticket_url": null,
     "tickets": "available",
     "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
-  },
-  {
-    "title": "БРАМС, ПРОКОФЬЕВ",
-    "starts_at": "2027-02-14 19:00:00",
-    "venue": "Дворец Белосельских-Белозерских, Невский пр., 41",
-    "description": null,
-    "url": "https://spb-orchestra.ru/concerts/dvoe/",
-    "ticket_url": null,
-    "tickets": "available",
-    "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
-  },
-  {
-    "title": "МОЛОДЫЕ ИСПОЛНИТЕЛИ РОССИИ",
-    "starts_at": "2027-02-17 19:00:00",
-    "venue": "Дворец Белосельских-Белозерских, Невский пр., 41",
-    "description": null,
-    "url": "https://spb-orchestra.ru/concerts/molodye-ispolinteli-rossii/",
-    "ticket_url": null,
-    "tickets": "available",
-    "source": "spb_orchestra_21",
-    "collected_at": "2026-12-24T16:18:17+03:00"
+    "collected_at": "2026-12-13T20:19:30+03:00"
   }
 ]

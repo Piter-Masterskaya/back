@@ -1,5 +1,14 @@
 [
   {
+    "name": "Бардо Фабиани. Память о прекрасном прошлом",
+    "date": "2026-09-25",
+    "end_date": "2026-12-13",
+    "place": "Выставочное крыло, 5 этаж",
+    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/010626/",
+    "description": "Музей современного искусства Эрарта представляет выставку итальянского фотографа Бардо Фабиани, кото",
+    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
+  },
+  {
     "name": "Harley-Davidson. Дух свободы",
     "date": "2026-10-10",
     "end_date": "2027-01-24",
@@ -24,6 +33,33 @@
     "place": "Выставочное крыло, 5 этаж",
     "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/280526/",
     "description": "Музей Эрарта представляет групповую выставку «Переплетения. Арт-объекты из текстиля», объединяющую х",
+    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
+  },
+  {
+    "name": "Сергей Кожара. Укрощение кентавров",
+    "date": "2026-09-11",
+    "end_date": "2026-12-06",
+    "place": "Выставочное крыло, 3 этаж",
+    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/25082503/",
+    "description": "Музей современного искусства Эрарта представляет выставку Сергея Кожары, где война полов становится ",
+    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
+  },
+  {
+    "name": "Алан Хатагты. Женщина глазами мужчины",
+    "date": "2026-09-11",
+    "end_date": "2026-12-06",
+    "place": "Выставочное крыло, 3 этаж",
+    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/011025/",
+    "description": "Музей современного искусства Эрарта представляет выставку Алана Хатагты, где перед нами предстает же",
+    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
+  },
+  {
+    "name": "Денис Саунин. Слон и прочие овощи",
+    "date": "2026-09-25",
+    "end_date": "2026-12-13",
+    "place": "Выставочное крыло, 5 этаж",
+    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/030925/",
+    "description": "Музей современного искусства Эрарта представляет вторую персональную выставку Дениса Саунина, в худо",
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   },
   {
@@ -63,30 +99,21 @@
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   },
   {
+    "name": "ВСЁ УЖЕ КУПИЛИ",
+    "date": "2026-11-28",
+    "end_date": "2026-12-25",
+    "place": "ТРЦ «Галерея», Северный атриум, 4 этаж",
+    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/251126/",
+    "description": "Музей Эрарта представляет выездную выставку работ современных художников в ТРЦ «Галерея» — размышлен",
+    "tickets_info": null
+  },
+  {
     "name": "Даша Пустовойт. Тиндер для русалки",
     "date": "2026-12-11",
     "end_date": "2027-02-28",
     "place": "Выставочное крыло, 3 этаж",
     "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/051125/",
-    "description": "Музей современного искусства Эрарта представляет выставку Даши Пустовойт «Тиндер для русалки» — о вс",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
-    "name": "Рубен Монахов. Сначала был Город",
-    "date": "2026-12-11",
-    "end_date": "2027-02-28",
-    "place": "Выставочное крыло, 3 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/021226/",
-    "description": "Музей современного искусства Эрарта с радостью представляет первую в своих стенах персональную выста",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
-    "name": "Алексей Головин. Предел прочности",
-    "date": "2026-12-18",
-    "end_date": "2027-03-14",
-    "place": "Выставочное крыло, 5 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/01062604/",
-    "description": "Музей современного искусства Эрарта представляет выставку Алексея Головина «Предел прочности» — о де",
+    "description": "Музей современного искусства Эрарта представляет выставку Даши Пустовойт",
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   },
   {
@@ -95,7 +122,16 @@
     "end_date": "2027-03-14",
     "place": "Выставочное крыло, 5 этаж",
     "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/120526/",
-    "description": "Музей современного искусства Эрарта представляет выставку Данила Головкина, в снимках которого лоск ",
+    "description": "Музей современного искусства Эрарта представляет выставку Данила Головкина",
+    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
+  },
+  {
+    "name": "Алексей Головин. Предел прочности",
+    "date": "2026-12-18",
+    "end_date": "2027-03-14",
+    "place": "Выставочное крыло, 5 этаж",
+    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/01062604/",
+    "description": "Музей современного искусства Эрарта представляет выставку Алексея Головина",
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   },
   {
@@ -104,16 +140,25 @@
     "end_date": "2027-05-23",
     "place": "Выставочное крыло, 5 этаж",
     "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/030826/",
-    "description": "Музей современного искусства Эрарта представляет выставку Хуан Юйлуна, на которой уличная культура и",
+    "description": "Музей современного искусства Эрарта представляет выставку Хуан Юйлуна",
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   },
   {
     "name": "Эрарта Премия — 2027",
     "date": "2027-02-05",
-    "end_date": "2027-05-30",
+    "end_date": "2027-06-06",
     "place": "Выставочное крыло, 1 этаж",
     "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/140926/",
     "description": "Музей Эрарта готовится представить зрителям выставку Эрарта Премия — 2027, которая будет организован",
+    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
+  },
+  {
+    "name": "Антонио Камаро. Жить здесь и сейчас",
+    "date": "2027-02-12",
+    "end_date": "2027-05-09",
+    "place": "Выставочное крыло, 4 этаж",
+    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/060426/",
+    "description": "Музей современного искусства Эрарта представляет выставку Антонио Камаро",
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   },
   {
@@ -126,24 +171,6 @@
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   },
   {
-    "name": "Сослан Сосиев. Частная мифология",
-    "date": "2027-03-05",
-    "end_date": "2027-05-16",
-    "place": "Выставочное крыло, 3 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/141226/",
-    "description": "Музей современного искусства Эрарта представляет выставку Сослана Сосиева",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
-    "name": "Антон Братыкин. Продолжает таять...",
-    "date": "2027-03-05",
-    "end_date": "2027-05-16",
-    "place": "Выставочное крыло, 3 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/14122601/",
-    "description": "Музей современного искусства Эрарта представляет выставку Антона Братыкина",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
     "name": "Юлия Якубович. Новая земля",
     "date": "2027-03-19",
     "end_date": "2027-06-20",
@@ -153,66 +180,12 @@
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   },
   {
-    "name": "Альфрид Шаймарданов. Эдем без границ",
-    "date": "2027-03-19",
-    "end_date": "2027-06-20",
-    "place": "Выставочное крыло, 5 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/14122602/",
-    "description": "Музей современного искусства Эрарта представляет выставку Альфрида Шаймарданова",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
-    "name": "Родриго Гарридо. Всё как у людей",
-    "date": "2027-04-30",
-    "end_date": "2027-07-25",
-    "place": "Выставочное крыло, 2 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/11072501/",
-    "description": "Музей современного искусства Эрарта представляет выставку мексиканского художника Родриго Гарридо",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
-    "name": "Варвара Балашова. Предсказания",
-    "date": "2027-04-30",
-    "end_date": "2027-07-25",
-    "place": "Выставочное крыло, 2 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/21122601/",
-    "description": "Музей современного искусства Эрарта представляет выставку Варвары Балашовой",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
-    "name": "Эдуард Мишкин. Обретение смыслов",
-    "date": "2027-05-14",
-    "end_date": "2027-08-15",
-    "place": "Выставочное крыло, 4 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/181226/",
-    "description": "Музей современного искусства Эрарта представляет выставку Эдуарда Мишкина",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
-    "name": "Виктория Ива. Топь",
-    "date": "2027-05-14",
-    "end_date": "2027-08-15",
-    "place": "Выставочное крыло, 4 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/211226/",
-    "description": "Музей современного искусства Эрарта представляет выставку Виктории Ивы",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
     "name": "Даши Намдаков. Ясновидение",
-    "date": "2027-06-12",
+    "date": "2027-06-18",
     "end_date": "2027-09-26",
     "place": "Выставочное крыло, 1 этаж",
     "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/100726/",
     "description": "Музей современного искусства Эрарта представляет выставку Даши Намдакова\nДополнительная информация о",
-    "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
-  },
-  {
-    "name": "Алексей Гриб-Белый и Надежда Белая. Голос травы",
-    "date": "2027-09-24",
-    "end_date": "2027-12-19",
-    "place": "Выставочное крыло, 5 этаж",
-    "link": "https://www.erarta.com/ru/calendar/exhibitions/detail/21122603/",
-    "description": "Музей современного искусства Эрарта представляет выставку Алексея Гриба-Белого и Надежды Белой\nДопол",
     "tickets_info": "https://www.erarta.com/ru/visit/tickets/"
   }
 ]

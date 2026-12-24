@@ -1,5 +1,104 @@
 [
   {
+    "title": "\"Щелкунчик\". Театр танца \"Казаки России\"",
+    "starts_at": "2026-12-16 19:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "Билеты: 1200-6700 руб. | 6+",
+    "url": "https://bkz.ru/afisha/shchelkunchik-kazaki-rossii/",
+    "ticket_url": "https://bkz.ru/afisha/shchelkunchik-kazaki-rossii/",
+    "tickets": "available",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
+    "title": "\"Щелкунчик\". Театр танца \"Казаки России\"",
+    "starts_at": "2026-12-17 19:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "Билеты: 1200-6700 руб. | 6+",
+    "url": "https://bkz.ru/afisha/shchelkunchik-kazaki-rossii1/",
+    "ticket_url": "https://bkz.ru/afisha/shchelkunchik-kazaki-rossii1/",
+    "tickets": "available",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
+    "title": "Белоснежный бал Штрауса. Concord",
+    "starts_at": "2026-12-18 19:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "Билеты: 2200-8000 руб. | 6+",
+    "url": "https://bkz.ru/afisha/belosnezhnyy-bal-concord-orchestra/",
+    "ticket_url": "https://bkz.ru/afisha/belosnezhnyy-bal-concord-orchestra/",
+    "tickets": "available",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
+    "title": "\"НОВЫЙ ГОД ШАГАЕТ ПО ПЛАНЕТЕ\"",
+    "starts_at": "2026-12-19 12:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "Билеты: 800-3000 руб. | 6+",
+    "url": "https://bkz.ru/afisha/novyy-god-shagaet-po-planete/",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
+    "title": "\"НОВЫЙ ГОД ШАГАЕТ ПО ПЛАНЕТЕ\"",
+    "starts_at": "2026-12-19 15:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "Билеты: 900-3000 руб. | 6+",
+    "url": "https://bkz.ru/afisha/novyy-god-shagaet-po-planete1/",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
+    "title": "\"НОВЫЙ ГОД ШАГАЕТ ПО ПЛАНЕТЕ\"",
+    "starts_at": "2026-12-19 18:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "Билеты: 800-3000 руб. | 6+",
+    "url": "https://bkz.ru/afisha/novyy-god-shagaet-po-planete2/",
+    "ticket_url": null,
+    "tickets": "unknown",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
+    "title": "\"НОВЫЙ ГОД ШАГАЕТ ПО ПЛАНЕТЕ\"",
+    "starts_at": "2026-12-20 15:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "Билеты: 1100-3500 руб. | 6+",
+    "url": "https://bkz.ru/afisha/detskie-meropriyatiya/novyy-god-shagaet-po-planete8/",
+    "ticket_url": "https://bkz.ru/afisha/detskie-meropriyatiya/novyy-god-shagaet-po-planete8/",
+    "tickets": "available",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
+    "title": "Предновогодний концерт",
+    "starts_at": "2026-12-21 18:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "6+",
+    "url": "https://bkz.ru/afisha/prednovogodniy-kontsert/",
+    "ticket_url": null,
+    "tickets": "sold_out",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
+    "title": "Ансамбль \"Казачья доля\"",
+    "starts_at": "2026-12-22 19:00:00",
+    "venue": "БКЗ «Октябрьский»",
+    "description": "Билеты: 1200-5000 руб. | 6+",
+    "url": "https://bkz.ru/afisha/ansambl-kazachya-dolya-/",
+    "ticket_url": "https://bkz.ru/afisha/ansambl-kazachya-dolya-/",
+    "tickets": "available",
+    "source": "bkz_17",
+    "collected_at": "2026-12-13T20:08:44+03:00"
+  },
+  {
     "title": "\"НОВЫЙ ГОД ШАГАЕТ ПО ПЛАНЕТЕ\"-ОНЛАЙН-ТРАНСЛЯЦИЯ!",
     "starts_at": "2026-12-25 18:00:00",
     "venue": "БКЗ «Октябрьский»",
@@ -8,10 +107,10 @@
     "ticket_url": "https://bkz.ru/afisha/detskie-meropriyatiya/novyy-god-shagaet-po-planete3/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
-    "title": "Григорий Чернецов - ОНЛАЙН-ТРАНСЛЯЦИЯ!",
+    "title": "Григорий Чернецов",
     "starts_at": "2026-12-26 19:00:00",
     "venue": "БКЗ «Октябрьский»",
     "description": "Билеты: 1000-5000 руб. | 6+",
@@ -19,7 +118,7 @@
     "ticket_url": "https://bkz.ru/afisha/grigoriy-chernetsov-23/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Елена Ваенга. Новогодний концерт",
@@ -30,7 +129,7 @@
     "ticket_url": "https://bkz.ru/afisha/elena-vaenga-novogodniy-kontsert4/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Александр Розенбаум",
@@ -41,7 +140,7 @@
     "ticket_url": "https://bkz.ru/afisha/aleksandr-rozenbaum13/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Александр Розенбаум",
@@ -52,7 +151,7 @@
     "ticket_url": "https://bkz.ru/afisha/aleksandr-rozenbaum14/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Олег Погудин",
@@ -63,7 +162,7 @@
     "ticket_url": "https://bkz.ru/afisha/oleg-pogudin7/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Балет \"Щелкунчик\"",
@@ -74,7 +173,7 @@
     "ticket_url": "https://bkz.ru/afisha/balet-shchelkunchik12/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Балет \"Щелкунчик\"",
@@ -85,7 +184,7 @@
     "ticket_url": "https://bkz.ru/afisha/balet-shchelkunchik13/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Балет \"Щелкунчик\"",
@@ -96,7 +195,7 @@
     "ticket_url": "https://bkz.ru/afisha/balet-shchelkunchik15/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Балет \"Щелкунчик\"",
@@ -107,7 +206,7 @@
     "ticket_url": "https://bkz.ru/afisha/balet-shchelkunchik14/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Владимир Кузьмин",
@@ -118,7 +217,7 @@
     "ticket_url": "https://bkz.ru/afisha/vladimir-kuzmin21/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "ДиДюЛя. Рождественский концерт",
@@ -129,7 +228,7 @@
     "ticket_url": "https://bkz.ru/afisha/didyulya-rozhdestvenskiy-kontsert5/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Хор Валаамского монастыря",
@@ -140,7 +239,7 @@
     "ticket_url": "https://bkz.ru/afisha/khor-valaamskogo-monastyrya-/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Рождественский шансон - 21",
@@ -151,7 +250,7 @@
     "ticket_url": "https://bkz.ru/afisha/rozhdestvenskiy-shanson-21/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "\"Мировые звёзды на Новый год\"",
@@ -162,7 +261,7 @@
     "ticket_url": "https://bkz.ru/afisha/mirovye-zvyezdy-na-novyy-god3/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Елена Ваенга. Новогодний концерт",
@@ -173,7 +272,7 @@
     "ticket_url": "https://bkz.ru/afisha/elena-vaenga-novogodniy-kontsert21/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Елена Ваенга. Новогодний концерт",
@@ -184,7 +283,7 @@
     "ticket_url": "https://bkz.ru/afisha/elena-vaenga-novogodniy-kontsert22/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Юрий Стоянов. Творческий вечер на бис",
@@ -195,7 +294,7 @@
     "ticket_url": null,
     "tickets": "unknown",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Александр Маршал",
@@ -206,7 +305,7 @@
     "ticket_url": "https://bkz.ru/afisha/aleksandr-marshal1/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Рок-мюзикл \"TODD\"",
@@ -217,7 +316,7 @@
     "ticket_url": "https://bkz.ru/afisha/rok-myuzikl-todd1/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Евгений Григорьев (Жека)",
@@ -228,7 +327,7 @@
     "ticket_url": "https://bkz.ru/afisha/evgeniy-grigorev-zheka4/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Олег Митяев",
@@ -239,7 +338,7 @@
     "ticket_url": "https://bkz.ru/afisha/oleg-mityaev/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Бенефис Юрия Куклачёва \"Самый добрый клоун\"",
@@ -250,7 +349,7 @@
     "ticket_url": "https://bkz.ru/afisha/benefis-yuriya-kuklachyeva-samyy-dobryy-kloun/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Бенефис Юрия Куклачёва \"Самый добрый клоун\"",
@@ -261,7 +360,7 @@
     "ticket_url": "https://bkz.ru/afisha/benefis-yuriya-kuklachyeva-samyy-dobryy-kloun1/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Дмитрий Маликов",
@@ -272,7 +371,7 @@
     "ticket_url": "https://bkz.ru/afisha/dmitriy-malikov8/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Танго страсти Астора Пьяццоллы. Concord orchestra",
@@ -283,7 +382,7 @@
     "ticket_url": "https://bkz.ru/afisha/tango-strasti-concord-orchestra2/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Юбилейный концерт Валерия Сёмина",
@@ -294,7 +393,7 @@
     "ticket_url": "https://bkz.ru/afisha/yubileynyy-kontsert-valeriya-syemina/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Александр Серов \"Золотые хиты\"",
@@ -305,7 +404,7 @@
     "ticket_url": "https://bkz.ru/afisha/aleksandr-serov-zolotye-khity2/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Александр Малинин",
@@ -316,7 +415,7 @@
     "ticket_url": "https://bkz.ru/afisha/aleksandr-malinin6/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Анна Герман",
@@ -327,7 +426,7 @@
     "ticket_url": "https://bkz.ru/afisha/anna-german/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "\"Юнона и Авось\"",
@@ -338,7 +437,7 @@
     "ticket_url": "https://bkz.ru/afisha/yunona-i-avos6/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "КВАТРО. Все хиты Бочелли",
@@ -349,10 +448,10 @@
     "ticket_url": "https://bkz.ru/afisha/kvatro-originals-italiano-vero2/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
-    "title": "Милана Хаметова \"Купи пёсика тур\" - ОТМЕНА!",
+    "title": "Милана Хаметова \"Купи пёсика тур\"",
     "starts_at": "2027-02-16 19:00:00",
     "venue": "БКЗ «Октябрьский»",
     "description": "Билеты: 2800-15000 руб. | 6+",
@@ -360,7 +459,7 @@
     "ticket_url": "https://bkz.ru/afisha/milana-khametova-kupi-pyesika-ur/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Юбилейный концерт Виктора Королева",
@@ -371,7 +470,7 @@
     "ticket_url": "https://bkz.ru/afisha/yubileynyy-kontsert-viktora-koroleva/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Сольный концерт Алексея Глызина",
@@ -382,7 +481,7 @@
     "ticket_url": "https://bkz.ru/afisha/solnyy-kontsert-alekseya-glyzina/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Юбилейный концерт Татьяны Овсиенко",
@@ -393,7 +492,7 @@
     "ticket_url": "https://bkz.ru/afisha/yubileynyy-kontsert-tatyany-ovsienko/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Сергей Трофимов",
@@ -404,7 +503,7 @@
     "ticket_url": "https://bkz.ru/afisha/sergey-trofimov12/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Евгений Дятлов",
@@ -415,18 +514,7 @@
     "ticket_url": "https://bkz.ru/afisha/evgeniy-dyatlov-/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Денис Майданов",
-    "starts_at": "2027-02-26 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 1600-7000 руб. | 6+",
-    "url": "https://bkz.ru/afisha/denis-maydanov7/",
-    "ticket_url": "https://bkz.ru/afisha/denis-maydanov7/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Татьяна Куртукова",
@@ -437,18 +525,7 @@
     "ticket_url": "https://bkz.ru/afisha/tatyana-kurtukova/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Концерт ансамбля «Сябры»",
-    "starts_at": "2027-03-02 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 1800-10000 руб. | 6+",
-    "url": "https://bkz.ru/afisha/kontsert-ansamblya-syabry-2027/",
-    "ticket_url": null,
-    "tickets": "unknown",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Алессандро Сафина",
@@ -459,18 +536,7 @@
     "ticket_url": "https://bkz.ru/afisha/alessandro-safina11/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Мария Зайцева и Алексей Гоман. Снова вместе",
-    "starts_at": "2027-03-06 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 2000-12000 руб. | 12+",
-    "url": "https://bkz.ru/afisha/mariya-zaytseva-i-aleksey-goman-snova-vmeste/",
-    "ticket_url": null,
-    "tickets": "unknown",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Бал сказок",
@@ -481,7 +547,7 @@
     "ticket_url": "https://bkz.ru/afisha/bal-skazok11/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Бал сказок",
@@ -492,7 +558,7 @@
     "ticket_url": "https://bkz.ru/afisha/bal-skazok12/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Ирина Понаровская",
@@ -503,7 +569,7 @@
     "ticket_url": "https://bkz.ru/afisha/irina-ponarovskaya4/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "EMIN",
@@ -514,18 +580,7 @@
     "ticket_url": "https://bkz.ru/afisha/emin2/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Группа \"Нэнси\" и певица Натали",
-    "starts_at": "2027-03-15 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 1500-8500 руб. | 16+",
-    "url": "https://bkz.ru/afisha/gruppa-nensi-i-pevitsa-natali/",
-    "ticket_url": "https://bkz.ru/afisha/gruppa-nensi-i-pevitsa-natali/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Японские барабанщики WADAKO ZINKA",
@@ -536,7 +591,7 @@
     "ticket_url": "https://bkz.ru/afisha/yaponskie-barabanshchiki-wadako-zinka/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Триумф Джаза",
@@ -547,7 +602,7 @@
     "ticket_url": "https://bkz.ru/afisha/triumf-dzhaza8/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Ярослав Сумишевский",
@@ -558,7 +613,7 @@
     "ticket_url": "https://bkz.ru/afisha/yaroslav-sumishevskiy-7/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Истории любви",
@@ -569,7 +624,7 @@
     "ticket_url": "https://bkz.ru/afisha/istorii-lyubvi5/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "\"Марис Лиепа - 90 лет!\"",
@@ -580,7 +635,7 @@
     "ticket_url": "https://bkz.ru/afisha/maris-liepa-90-let-/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Григорий Лепс",
@@ -591,7 +646,7 @@
     "ticket_url": "https://bkz.ru/afisha/grigoriy-leps12/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Хибла Герзмава - Весенний концерт!",
@@ -602,7 +657,7 @@
     "ticket_url": "https://bkz.ru/afisha/khibla-gerzmava-vesenniy-kontsert/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "\"Симфонические рок-хиты\" Concord orchestra",
@@ -613,7 +668,7 @@
     "ticket_url": "https://bkz.ru/afisha/simfonicheskie-rok-khity-concord-orchestra/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "\"Высоцкий. Рождение легенды\"",
@@ -624,7 +679,7 @@
     "ticket_url": "https://bkz.ru/afisha/vysotskiy-rozhdenie-legendy6/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Олег Погудин",
@@ -635,7 +690,7 @@
     "ticket_url": "https://bkz.ru/afisha/oleg-pogudin2/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Ирина Круг",
@@ -646,7 +701,7 @@
     "ticket_url": "https://bkz.ru/afisha/irina-krug-/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "\"MALEVO. Аргентинское экстрим-шоу\"",
@@ -657,51 +712,7 @@
     "ticket_url": "https://bkz.ru/afisha/malevo-argentinskoe-ekstrim-shou/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Мюзикл \"Любовь без памяти\"",
-    "starts_at": "2027-04-02 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 3500-14000 руб. | 16+",
-    "url": "https://bkz.ru/afisha/myuzikl-lyubov-bez-pamyati/",
-    "ticket_url": "https://bkz.ru/afisha/myuzikl-lyubov-bez-pamyati/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Мюзикл \"Любовь без памяти\"",
-    "starts_at": "2027-04-03 14:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 3000-12500 руб. | 16+",
-    "url": "https://bkz.ru/afisha/myuzikl-lyubov-bez-pamyati1/",
-    "ticket_url": "https://bkz.ru/afisha/myuzikl-lyubov-bez-pamyati1/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Мюзикл \"Любовь без памяти\"",
-    "starts_at": "2027-04-03 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 3000-12500 руб. | 16+",
-    "url": "https://bkz.ru/afisha/myuzikl-lyubov-bez-pamyati2/",
-    "ticket_url": "https://bkz.ru/afisha/myuzikl-lyubov-bez-pamyati2/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Мюзикл \"Любовь без памяти\"",
-    "starts_at": "2027-04-04 15:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 3000-10500 руб. | 16+",
-    "url": "https://bkz.ru/afisha/myuzikl-lyubov-bez-pamyati3/",
-    "ticket_url": "https://bkz.ru/afisha/myuzikl-lyubov-bez-pamyati3/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Юбилейный вечер Евгения Петросяна",
@@ -712,7 +723,7 @@
     "ticket_url": "https://bkz.ru/afisha/yubileynyy-vecher-evgeniya-petrosyana/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Группа \"Пикник\"",
@@ -723,7 +734,7 @@
     "ticket_url": "https://bkz.ru/afisha/gruppa-piknik33/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Михаил Шуфутинский",
@@ -734,7 +745,7 @@
     "ticket_url": "https://bkz.ru/afisha/mikhail-shufutinskiy2/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Филипп Киркоров",
@@ -745,7 +756,7 @@
     "ticket_url": null,
     "tickets": "unknown",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Филипп Киркоров",
@@ -756,7 +767,7 @@
     "ticket_url": null,
     "tickets": "unknown",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Филипп Киркоров",
@@ -767,7 +778,7 @@
     "ticket_url": null,
     "tickets": "unknown",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Филипп Киркоров",
@@ -778,7 +789,7 @@
     "ticket_url": null,
     "tickets": "unknown",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Филипп Киркоров",
@@ -789,7 +800,7 @@
     "ticket_url": null,
     "tickets": "unknown",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Филипп Киркоров",
@@ -800,7 +811,7 @@
     "ticket_url": null,
     "tickets": "unknown",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Лауреаты премии \"Шансон года\"",
@@ -811,40 +822,7 @@
     "ticket_url": "https://bkz.ru/afisha/laureaty-premii-shanson-goda22/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Хор Сретенского монастыря",
-    "starts_at": "2027-05-24 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 2000-10500 руб. | 6+",
-    "url": "https://bkz.ru/afisha/khor-sretenskogo-monastyrya7/",
-    "ticket_url": "https://bkz.ru/afisha/khor-sretenskogo-monastyrya7/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Танцы народов мира. Балет Игоря Моисеева",
-    "starts_at": "2027-05-25 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 1500-8000 руб. | 6+",
-    "url": "https://bkz.ru/afisha/tantsy-narodov-mira-balet-igorya-moiseeva5/",
-    "ticket_url": "https://bkz.ru/afisha/tantsy-narodov-mira-balet-igorya-moiseeva5/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Танцы народов мира. Балет Игоря Моисеева",
-    "starts_at": "2027-05-26 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 1500-8000 руб. | 6+",
-    "url": "https://bkz.ru/afisha/tantsy-narodov-mira-balet-igorya-moiseeva12/",
-    "ticket_url": "https://bkz.ru/afisha/tantsy-narodov-mira-balet-igorya-moiseeva12/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Сергей Пенкин",
@@ -855,7 +833,7 @@
     "ticket_url": "https://bkz.ru/afisha/sergey-penkin5/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Вячеслав Бутусов и \"Орден Славы\"",
@@ -866,18 +844,7 @@
     "ticket_url": "https://bkz.ru/afisha/vyacheslav-butusov-i-orden-slavy21/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
-  },
-  {
-    "title": "Шоу Японских Барабанов",
-    "starts_at": "2027-11-03 19:00:00",
-    "venue": "БКЗ «Октябрьский»",
-    "description": "Билеты: 1500-6800 руб. | 12+",
-    "url": "https://bkz.ru/afisha/shou-yaponskikh-barabanov4/",
-    "ticket_url": "https://bkz.ru/afisha/shou-yaponskikh-barabanov4/",
-    "tickets": "available",
-    "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Александр Иванов",
@@ -888,7 +855,7 @@
     "ticket_url": "https://bkz.ru/afisha/aleksandr-ivanov/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Группа \"Сурганова и оркестр\"",
@@ -899,7 +866,7 @@
     "ticket_url": "https://bkz.ru/afisha/gruppa-surganova-i-orkestr9/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   },
   {
     "title": "Симфокино",
@@ -910,6 +877,6 @@
     "ticket_url": "https://bkz.ru/afisha/simfokino2/",
     "tickets": "available",
     "source": "bkz_17",
-    "collected_at": "2026-12-24T16:17:26+03:00"
+    "collected_at": "2026-12-13T20:08:44+03:00"
   }
 ]

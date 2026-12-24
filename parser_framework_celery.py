@@ -1,13 +1,11 @@
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 from celery import Celery
-from celery.contrib.pytest import celery_app
 
 DEFAULT_PARSER_PATH_KEY = 'experiments'
-
-
 
 celery_app = Celery(
     "parser_app",
@@ -21,10 +19,12 @@ celery_app.conf.accept_content = ['json']
 celery_app.conf.accept_timezone = 'Europe/Moscow'
 celery_app.conf.enable_utc = True
 
-celery_app.conf.beat_schedule = {'fetch-parsers-every-600-min':
-                                     {'task': 'parsers.run',
-                                      'schedule': 600 * 60},
-                                 }
+celery_app.conf.beat_schedule = {
+    'fetch-parsers-every-600-min': {
+        'task': 'parsers.run',
+        'schedule': 600 * 60
+    },
+}
 
 
 def find_passes(root='.', parsers_unique_dir_key=DEFAULT_PARSER_PATH_KEY):
@@ -45,26 +45,53 @@ def run_parser_simple():
         if result.returncode != 0:
             print(f'process {str(path)} завершился с кодом ошибки {result.returncode}')
 
+
 @celery_app.task(name='parsers.run')
 def run_single_parser(script_path_str: str) -> str:
-    result = subprocess.run(['python', script_path_str],
-                            capture_output=True, text=True,)
+    script_path = Path(script_path_str).resolve()
+
+    if not script_path.exists():
+        return f"Файл не найден: {script_path}"
+
+    result = subprocess.run(
+        [sys.executable, str(script_path)],
+        capture_output=True,
+        text=True,
+        cwd=script_path.parent
+    )
     if result.returncode != 0:
-        return (f'process {script_path_str} завершился с кодом ошибки '
-              f'{result.returncode}')
+        return (
+            f'process {script_path_str} завершился с кодом ошибки '
+            f'{result.returncode}\n'
+            f'STDOUT:\n{result.stdout}\n'
+            f'STDERR:\n{result.stderr}'
+        )
     return result.stdout
+
 
 @celery_app.task(name='parsers.save')
 def save_result(parser_result: str) -> str:
     """Пока заглушка для прекоммита - хочу посмотреть как бота сделали"""
     pass
 
+
 def run_parsers_celery():
     passes = find_passes()
+    results_logs = []
     for script_pass in passes:
-        (run_single_parser.s(script_pass) | save_result.s()).apply_async()
+        r = (run_single_parser.s(script_pass) | save_result.s()).apply_async()
+        results_logs.append((script_pass, r))
 
-
+    for path, r in results_logs:
+        try:
+            r.get(timeout=100)
+            print(f'OK: {path}')
+        except TimeoutError as e:
+            print(f'Timeout: {path}')
+            print(f'Error: {e}')
+        except Exception as e:
+            print(f'Error: {path}')
+            print(f'Error EXC: {e}')
 
 
 if __name__ == '__main__':

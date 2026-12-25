@@ -96,12 +96,17 @@ __pypackages__/
 
 # Celery stuff
 celerybeat-schedule
+celerybeat-schedule-shm
+celerybeat-schedule-wal
 celerybeat.pid
+celery_broker.db
+celery_results.db
 
 # SageMath parsed files
 *.sage.py
 
 # Environments
+telegram-module/.env
 .env
 .venv
 env/

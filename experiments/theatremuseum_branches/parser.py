@@ -60,6 +60,16 @@ BRANCHES: tuple[BranchConfig, ...] = (
         filter_id=5,
         default_venue="Музей-квартира актеров Самойловых",
     ),
+    BranchConfig(
+        source_id="SRC-031",
+        filter_id=3,
+        default_venue="Дом-музей Ф. И. Шаляпина",
+    ),
+    BranchConfig(
+        source_id="SRC-032",
+        filter_id=6,
+        default_venue="Театр в Театральном музее",
+    ),
 )
 
 KNOWN_VENUES = (

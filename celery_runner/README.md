@@ -22,17 +22,17 @@ pip install -r requirements.txt
 
 ```bash
 # Терминал 1 — воркер
-celery -A parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
+celery -A celery_runner/parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
 
 # Терминал 2 — beat - планировщик(scheduler)
-celery -A parser_framework_celery beat --loglevel=info
+celery -A celery_runner/parser_framework_celery beat --loglevel=info
 ```
 
 ### 2. Разовый тест
 
 ```bash
 # запуск воркера в первом терминале
-celery -A parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
+celery -A celery_runner/parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
 
 # запуск самого скрипта во втором терминале
 python celery_runner/parser_framework_celery.py
@@ -40,12 +40,15 @@ python celery_runner/parser_framework_celery.py
 
 Скрипт вызовет `initial_parsers_run.delay()`, и воркер обработает все парсеры один раз.
 
-Парсер,Ошибка
-hermitage_25,httpx (соединение)
-mariinsky_2,No module named 'playwright'
-jazz_hall_19,timed out
-manege_23,httpx
-philharmonia_spb_9,httpx
-rusmuseum_24,httpx
-yakobson_8,timed out
-Один парсер,cannot access local variable 'end_date'
+## Парсеры с ошибками
+
+| Парсер | Ошибка |
+|---|---|
+| hermitage_25 | httpx (соединение) |
+| mariinsky_2 | `No module named 'playwright'` |
+| jazz_hall_19 | timed out |
+| manege_23 | httpx |
+| philharmonia_spb_9 | httpx |
+| rusmuseum_24 | httpx |
+| yakobson_8 | timed out |
+| source_16 | `cannot access local variable 'end_date'` |

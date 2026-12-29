@@ -39,3 +39,13 @@ python celery_runner/parser_framework_celery.py
 ```
 
 Скрипт вызовет `initial_parsers_run.delay()`, и воркер обработает все парсеры один раз.
+
+Парсер,Ошибка
+hermitage_25,httpx (соединение)
+mariinsky_2,No module named 'playwright'
+jazz_hall_19,timed out
+manege_23,httpx
+philharmonia_spb_9,httpx
+rusmuseum_24,httpx
+yakobson_8,timed out
+Один парсер,cannot access local variable 'end_date'

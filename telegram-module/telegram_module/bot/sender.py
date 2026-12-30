@@ -1,8 +1,10 @@
 from datetime import datetime, timezone
 
+from aiogram import Bot
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
 from sqlalchemy import select
 
-from telegram_module.bot.bot import bot
 from telegram_module.config import settings
 from telegram_module.database.connection import async_session
 from telegram_module.database.models import Notification
@@ -11,11 +13,30 @@ from telegram_module.utils.formatter import (
     format_update,
 )
 
+_bot_instance : Bot | None = None
+
+async def get_bot_instance() -> Bot:
+    return Bot(
+            token=settings.bot_token,
+            default=DefaultBotProperties(parse_mode=ParseMode.HTML, ),
+        )
+
+async def close_bot():
+    global _bot_instance
+    if _bot_instance is not None:
+        await _bot_instance.session.close()
+        _bot_instance = None
+
 
 async def send_notification(
     notification_type: str,
     payload: dict,
 ) -> int:
+
+    bot_instance = Bot(
+            token=settings.bot_token,
+            default=DefaultBotProperties(parse_mode=ParseMode.HTML, ),
+        )
 
     event = payload['event']
     if notification_type == 'new':
@@ -27,12 +48,16 @@ async def send_notification(
     else:
         raise ValueError(f'Неизвестный тип уведомления: {notification_type}')
 
-    sent_message = await bot.send_message(
-        chat_id=settings.telegram_chat_id,
-        text=message,
-        disable_web_page_preview=True,
-    )
-    return sent_message.message_id
+    try:
+        sent_message = await bot_instance.send_message(
+            chat_id=settings.telegram_chat_id,
+            text=message,
+            disable_web_page_preview=True,
+        )
+        return sent_message.message_id
+
+    finally:
+        await bot_instance.session.close()
 
 
 async def send_pending_notifications(

@@ -96,12 +96,17 @@ __pypackages__/
 
 # Celery stuff
 celerybeat-schedule
+celerybeat-schedule-shm
+celerybeat-schedule-wal
 celerybeat.pid
+celery_broker.db
+celery_results.db
 
 # SageMath parsed files
 *.sage.py
 
 # Environments
+telegram-module/.env
 .env
 .venv
 env/
@@ -151,3 +156,7 @@ dmypy.json
 # папки со статикой и медиа
 media/
 sent_emails/
+
+# папки файлов экспериментальных парсеров
+*.state.db
+seen_ids.json

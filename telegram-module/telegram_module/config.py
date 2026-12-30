@@ -6,9 +6,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
-    bot_token: str = ''
-    telegram_chat_id: str = ''
-    database_url: str = ''
+    bot_token: str
+    telegram_chat_id: str
+    database_url: str
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / '.env',

@@ -110,7 +110,7 @@ def main():
     dir = Path(__file__).resolve().parent
     data_dir = dir/'data'
     data_dir.mkdir(exist_ok=True)
-    file_path = data_dir/'erarta_data'
+    file_path = data_dir/'sample_output.json'
     with open(file_path, 'w', encoding='utf-8') as file:
         json.dump(data, file, ensure_ascii=False, indent=2, default=to_json)
 

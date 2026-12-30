@@ -22,23 +22,29 @@ pip install -r requirements.txt
 
 ```bash
 # Терминал 1 — воркер
-celery -A celery_runner/parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
+cd celery_runner
+celery -A parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
 
 # Терминал 2 — beat - планировщик(scheduler)
-celery -A celery_runner/parser_framework_celery beat --loglevel=info
+cd celery_runner
+celery -A parser_framework_celery beat --loglevel=info
 ```
 
 ### 2. Разовый тест
 
 ```bash
 # запуск воркера в первом терминале
-celery -A celery_runner/parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
+cd celery_runner
+celery -A parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
 
 # запуск самого скрипта во втором терминале
 python celery_runner/parser_framework_celery.py
 ```
 
 Скрипт вызовет `initial_parsers_run.delay()`, и воркер обработает все парсеры один раз.
+
+### 3. Удаление задач
+celery -A parser_framework_celery worker --loglevel=info --pool=threads --concurrency=1
 
 ## Парсеры с ошибками
 

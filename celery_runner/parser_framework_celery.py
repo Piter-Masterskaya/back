@@ -1,7 +1,11 @@
 import asyncio
+import json
 import logging
 import os
 import subprocess
+from datetime import datetime
+from json import JSONDecodeError
+
 import sys
 from pathlib import Path
 
@@ -61,29 +65,65 @@ def run_single_parser(script_path_str: str) -> str:
         logger.error(msg)
         return msg
     logger.info(f'{script_path_str}: OK ({len(result.stdout)} симв. вывода)')
-    return result.stdout
+
+    json_path = script_path.parent / 'data' / 'sample_output.json'
+    if not json_path.exists():
+        logger.warning(f'не найден предполагаемый файл с результатами {json_path}')
+        return result.stdout
+    try:
+        json_data = json.loads(json_path.read_text(encoding='utf-8'))
+        return json_data
+    except JSONDecodeError:
+        logger.error(f'записанный парсером json-файл {json_path} не валиден')
+        return result.stdout
+
 
 
 @celery_app.task(name='parsers.save')
-def save_result(parser_result: str, script_pass: str) -> str:
+def save_result(parser_json_object, script_pass: str) -> list:
     """сохранение результата - на данный момент отправка в бота."""
-    payload = {
-        'event': {
-            'title': 'Результат парсера',
-            'venue': script_pass,
-            'description': parser_result[:1000],
+
+    log_res = []
+
+    async def _async_send_notification(payload_data):
+        return await send_notification('new', payload_data)
+
+    if not isinstance(parser_json_object, list):
+        msg = (f'Парсер {script_pass} вернул не список:\n '
+               f'{str(parser_json_object)[:500]}')
+        logger.error(msg)
+        return msg
+
+    for event in parser_json_object:
+        starts_at = event.get('starts_at')
+        date, time = None, None
+        if starts_at:
+            starts_at_dt = datetime.fromisoformat(starts_at)
+            date, time = starts_at_dt.date(), starts_at_dt.time()
+        payload = {
+            'event': {
+                'cast': None,
+                'date': date,
+                'time': time,
+                'ticket_url': event.get('ticket_url'),
+                'source_url': event.get('url'),
+                'title': event.get('Title','Результат парсера'),
+                'venue': event.get('description'),
+                'description': event.get('description'),
+            },
+            'changes': {},
         }
-    }
 
-    async def _async_send_notification():
-        return await send_notification('new', payload)
 
-    try:
-        message_id = asyncio.run(_async_send_notification())
-        return f'Отправлено, message_id = {message_id}'
 
-    except Exception as e:
-        return f'Возникла ошибка {e}'
+        try:
+            message_id = asyncio.run(_async_send_notification(payload))
+            log_res.append(f'Отправлено, message_id = {message_id}')
+
+        except Exception as e:
+            log_res.append(f'Возникла ошибка {e}')
+
+    return log_res
 
 
 @celery_app.task(name='parsers.initial')

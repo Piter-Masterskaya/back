@@ -58,10 +58,10 @@ def run_single_parser(script_path_str: str) -> str:
                             capture_output=True, text=True,
                             cwd=script_path.parent)
     if result.returncode != 0:
-        msg = f'process {script_path_str} завершился с кодом ошибки '\
-              f'{result.returncode}\n'\
-              f'STDOUT:\n{result.stdout}\n'\
-              f'STDERR:\n{result.stderr}'
+        msg = f'process {script_path_str} завершился с кодом ошибки ' \
+              f'{result.returncode}\n' \
+              f'STDOUT: \n{result.stdout}\n' \
+              f'STDERR: \n{result.stderr}'
         logger.error(msg)
         return msg
     logger.info(f'{script_path_str}: OK ({len(result.stdout)} симв. вывода)')
@@ -78,18 +78,16 @@ def run_single_parser(script_path_str: str) -> str:
         return result.stdout
 
 
-
 @celery_app.task(name='parsers.save')
 def save_result(parser_json_object, script_pass: str) -> list:
     """сохранение результата - на данный момент отправка в бота."""
-
     log_res = []
 
     async def _async_send_notification(payload_data):
         return await send_notification('new', payload_data)
 
     if not isinstance(parser_json_object, list):
-        msg = (f'Парсер {script_pass} вернул не список:\n '
+        msg = (f'Парсер {script_pass} вернул не список: \n '
                f'{str(parser_json_object)[:500]}')
         logger.error(msg)
         return msg
@@ -107,14 +105,12 @@ def save_result(parser_json_object, script_pass: str) -> list:
                 'time': time,
                 'ticket_url': event.get('ticket_url'),
                 'source_url': event.get('url'),
-                'title': event.get('Title','Результат парсера'),
+                'title': event.get('title', 'Результат парсера'),
                 'venue': event.get('description'),
                 'description': event.get('description'),
             },
             'changes': {},
         }
-
-
 
         try:
             message_id = asyncio.run(_async_send_notification(payload))
